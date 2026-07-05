@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#0a0f0b;font-family:'JetBrains Mono','Noto Sans HK',monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(53,224,112,0.30)}
+  input.termin{background:transparent;border:0;outline:0;font-family:inherit;padding:0;margin:0}
+  input.termin::placeholder{color:#2f5a3e}
+  .termscroll::-webkit-scrollbar{width:10px}
+  .termscroll::-webkit-scrollbar-track{background:transparent}
+  .termscroll::-webkit-scrollbar-thumb{background:#173722;border-radius:5px}
+  @keyframes blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  [data-lang="en"] .i-zh{display:none !important}
+  [data-lang="zh"] .i-en{display:none !important}
+  [data-lang="en"] .langbtn-en,[data-lang="zh"] .langbtn-zh,[data-lang="both"] .langbtn-both{background:#35e070 !important;color:#06120a !important;border-color:#35e070 !important}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" data-lang="en" style="position:relative;min-height:100vh;background:#0a0f0b;color:#5f9d76;font-family:'JetBrains Mono','Noto Sans HK',monospace;display:flex;flex-direction:column;--accent:#35e070;--edge:#16301e;--dim:#5f9d76;--dim2:#3f6b4e;--glow:0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);">
+
+  <!-- NAV -->
+  <div style="flex:none;z-index:30;background:rgba(9,14,10,0.9);border-bottom:1px solid var(--edge);">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;gap:14px;flex-wrap:wrap;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;flex:none;">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:var(--glow);"></span>
+        <span style="font-size:13.5px;font-weight:600;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:17px;font-size:11.5px;letter-spacing:0.5px;color:var(--dim2);">
+        <a href="Home.dc.html" style-hover="color:var(--accent);">首頁 HOME</a>
+        <a href="Wiki.dc.html" style-hover="color:var(--accent);">百科 WIKI</a>
+        <a href="Docs.dc.html" style-hover="color:var(--accent);">文檔 DOCS</a>
+        <a href="Install.dc.html" style-hover="color:var(--accent);">安裝 INSTALL</a>
+        <a href="Terminal.dc.html" style="color:var(--accent);">模擬器 TERM</a>
+        <a href="Videos.dc.html" style-hover="color:var(--accent);">影片 VIDEOS</a>
+        <div style="display:flex;align-items:center;gap:0;border:1px solid var(--edge);border-radius:7px;overflow:hidden;margin-left:2px;">
+          <button class="langbtn-en" onClick="{{ setEN }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">EN</button>
+          <button class="langbtn-zh" onClick="{{ setZH }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">粵</button>
+          <button class="langbtn-both" onClick="{{ setBoth }}" style="border:0;background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">雙</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div style="flex:none;max-width:1240px;width:100%;margin:0 auto;padding:18px 30px 8px;">
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+      <span style="font-size:12px;letter-spacing:2px;color:var(--accent);">◢ 模擬器 · SIMULATOR</span>
+      <span class="i-en" style="font-size:13px;color:var(--dim2);">Type a real tool command — it runs the same JSON contract as the Cheap Version. Nothing touches your machine.</span>
+      <span class="i-zh" style="font-size:13px;color:var(--dim2);font-family:'Noto Sans HK',sans-serif;">打個真嘅工具指令 —— 同 Cheap 版一樣返 JSON。純模擬，唔會郁到你部機。</span>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div style="flex:1;max-width:1240px;width:100%;margin:0 auto;padding:8px 30px 22px;display:flex;flex-direction:column;min-height:0;">
+    <div style="flex:1;display:flex;flex-direction:column;min-height:520px;background:#060b07;border:1px solid var(--edge);border-radius:13px;overflow:hidden;box-shadow:0 30px 70px -34px rgba(0,0,0,0.75);">
+      <!-- titlebar -->
+      <div style="flex:none;display:flex;align-items:center;justify-content:space-between;height:42px;padding:0 16px;border-bottom:1px solid var(--edge);background:#0a110c;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:var(--glow);"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#1f7d43;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#14532b;"></span>
+          <span style="margin-left:9px;font-size:12px;color:var(--dim2);">lowlevel-computer-use-cheap — 模擬器 · simulator</span>
+        </div>
+        <span style="font-size:10.5px;color:var(--dim2);letter-spacing:1.5px;">NO SERVER · 冇伺服器</span>
+      </div>
+      <!-- body -->
+      <div ref="{{ setScroll }}" onClick="{{ focusRoot }}" class="termscroll" style="flex:1;overflow-y:auto;padding:18px 22px 16px;font-size:14px;line-height:1.75;cursor:text;min-height:0;">
+        <sc-for list="{{ lines }}" as="line" hint-placeholder-count="6">
+          <div style="white-space:pre-wrap;word-break:break-word;min-height:1.75em;">
+            <sc-for list="{{ line.spans }}" as="seg" hint-placeholder-count="3">
+              <span style="color:{{ seg.c }};">{{ seg.t }}</span>
+            </sc-for>
+          </div>
+        </sc-for>
+        <div style="display:flex;align-items:center;gap:9px;min-height:1.75em;">
+          <span style="color:var(--accent);white-space:pre;flex:none;">~/mcp $</span>
+          <input class="termin" ref="{{ setInput }}" onKeyDown="{{ onKeyDown }}" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="type a tool… try  --list" style="flex:1;min-width:0;color:#e6ffee;font-size:14px;line-height:1.75;caret-color:var(--accent);" />
+        </div>
+      </div>
+      <!-- footer chips -->
+      <div style="flex:none;border-top:1px solid var(--edge);background:#0a110c;padding:11px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;flex:none;"><span class="i-en">TRY ·</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">試下 ·</span></span>
+        <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="6">
+          <span onClick="{{ chip.onClick }}" style="font-size:11.5px;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;cursor:pointer;transition:all .12s;white-space:nowrap;" style-hover="color:var(--accent);border-color:var(--accent);background:#0d150f;">{{ chip.label }}</span>
+        </sc-for>
+        <span style="flex:1;"></span>
+        <span style="font-size:10.5px;color:var(--dim2);">↑↓ 歷史 history · Enter 執行 run</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.lang = 'en';
+    this.C = { txt:'#5f9d76', dim:'#3f6b4e', key:'#cfeed9', str:'#83c99a', bool:'#35e070', num:'#cdbb7a', punc:'#3f6b4e', accent:'#35e070', com:'#4d7a5d', arg:'#6f9e81', warn:'#f2b23a', cmd:'#e6ffee' };
+    this.META = this.buildMeta();
+    this.GROUPS = [
+      { zh:'滑鼠 · 鍵盤', en:'mouse & keyboard', tools:['get_screen_size','get_cursor_position','mouse_move','mouse_click','mouse_drag','mouse_scroll','type_text','press_keys'] },
+      { zh:'視窗', en:'windows', tools:['list_windows','get_active_window','move_window','resize_window','window_action','show_window','hide_window'] },
+      { zh:'背景（唔使 focus）', en:'background targeting', tools:['list_child_windows','win_set_control_text','win_send_keys'] },
+      { zh:'程序', en:'processes', tools:['list_processes','kill_process'] },
+      { zh:'螢幕 · 影相 · 錄影', en:'screen', tools:['screenshot','crop_image','start_screen_recording','recording_status','stop_screen_recording'] },
+      { zh:'隱形桌面', en:'headless desktop', tools:['create_headless_desktop','launch_on_headless_desktop','list_headless_windows','show_headless_desktop','hide_headless_desktop','close_headless_desktop'] },
+      { zh:'虛擬顯示 (Linux)', en:'virtual display (linux)', tools:['create_virtual_display','launch_on_virtual_display','list_virtual_display_windows','screenshot_virtual_display','stop_virtual_display'] },
+      { zh:'臨時 Linux', en:'ephemeral wsl', tools:['wsl_status','wsl_create_temp','wsl_run','wsl_destroy','wsl_list_distros','wsl_list_temp','wsl_destroy_all_temp'] },
+      { zh:'Linux 狀態', en:'linux status', tools:['linux_status'] },
+      { zh:'管理員 · 開機 · shell', en:'admin, boot & shell', tools:['run_command','is_admin','run_command_as_admin','install_startup','uninstall_startup','startup_status','ahk_status','run_ahk','ahk_control_send'] },
+    ];
+    this.state = { lines: this.seed(), history: [], hi: -1 };
+    this._scroll = true;
+  }
+  buildMeta(){
+    const m = {
+      get_screen_size:['螢幕解像度','primary screen size'], get_cursor_position:['滑鼠位置','cursor position'],
+      mouse_move:['郁滑鼠','move cursor'], mouse_click:['撳','click (可背景 bg)'], mouse_drag:['拖','press-drag-release'],
+      mouse_scroll:['滾輪','scroll wheel'], type_text:['打字','type text (可背景 bg)'], press_keys:['快捷鍵','hotkey combo'],
+      list_windows:['列視窗','list top windows'], get_active_window:['前景視窗','focused window'], move_window:['移窗','move window'],
+      resize_window:['改大細','resize window'], window_action:['focus/縮/大/關','focus·min·max·close'], show_window:['顯示','show window'], hide_window:['收埋','hide window'],
+      list_child_windows:['列子控件','list child controls'], win_set_control_text:['直接寫字','set control text (WM_SETTEXT)'], win_send_keys:['背景send key','post keys unfocused'],
+      list_processes:['列程序','list processes'], kill_process:['殺程序','kill by pid/name'],
+      screenshot:['影相','monitor·region·window'], crop_image:['裁相','crop a saved image'], start_screen_recording:['開錄影','start mp4'], recording_status:['錄影狀態','recording status'], stop_screen_recording:['停錄影','stop recording'],
+      create_headless_desktop:['開隱形桌面','off-screen desktop'], launch_on_headless_desktop:['喺度開app','launch app on it'], list_headless_windows:['列視窗','list its windows'], show_headless_desktop:['出嚟login','show for login'], hide_headless_desktop:['收返','hide back'], close_headless_desktop:['關桌面','release desktop'],
+      create_virtual_display:['開虛擬顯示','Xvfb off-screen display'], launch_on_virtual_display:['喺度開app','launch app on it'], list_virtual_display_windows:['列視窗','list its windows'], screenshot_virtual_display:['影相','screenshot the display'], stop_virtual_display:['停虛擬顯示','stop the display'],
+      wsl_status:['WSL狀態','wsl availability'], wsl_create_temp:['開臨時distro','throwaway Alpine box'], wsl_run:['入面run','run in distro'], wsl_destroy:['拆咗佢','destroy the box'], wsl_list_distros:['列所有distro','list all distros'], wsl_list_temp:['列臨時distro','list temp distros'], wsl_destroy_all_temp:['拆晒臨時','destroy all temp'],
+      linux_status:['Linux狀態','x11 tooling check'],
+      run_command:['行command','run shell command'], is_admin:['有冇提權','elevated?'], run_command_as_admin:['提權行','run elevated (UAC)'], install_startup:['開機自動','auto-start on boot'], uninstall_startup:['移除開機','remove startup task'], startup_status:['開機狀態','startup task status'], ahk_status:['AutoHotkey','ahk available?'], run_ahk:['行AHK script','run ahk script'], ahk_control_send:['AHK背景輸入','ahk ControlSend'],
+    };
+    const o = {}; for (const k in m) o[k] = { zh:m[k][0], en:m[k][1] }; return o;
+  }
+  // ---- line helpers ----
+  line(...spans){ return { spans }; }
+  blank(){ return { spans:[{ t:'', c:this.C.txt }] }; }
+  plain(text,c){ return { spans:[{ t:text, c:c||this.C.txt }] }; }
+  comment(text){ return { spans:[{ t:'// '+text, c:this.C.com }] }; }
+  seed(){
+    const C = this.C;
+    return [
+      this.line({t:'lowlevel-computer-use-cheap',c:C.cmd},{t:'  ·  ',c:C.punc},{t:'no-MCP fallback',c:C.accent},{t:'  ·  ',c:C.punc},{t:'唔使 MCP 都用得',c:C.str}),
+      this.line({t:'53 tools',c:C.key},{t:' · every call returns ',c:C.txt},{t:'{ ',c:C.punc},{t:'"ok"',c:C.key},{t:': ',c:C.punc},{t:'true',c:C.bool},{t:', … }',c:C.punc}),
+      this.blank(),
+      this.plain('打個工具名就 run 到佢，試下 --list 睇晒全部，或者撳下面啲例子。', C.str),
+      this.plain('Type a tool name to run it. Try --list, or tap an example below.', C.txt),
+      this.blank(),
+    ];
+  }
+  // ---- parsing ----
+  tokenize(s){
+    const out=[]; let cur='', q=null, has=false;
+    for (let i=0;i<s.length;i++){
+      const c=s[i];
+      if (q){ if (c===q){ q=null; } else cur+=c; }
+      else if (c==='"'||c==="'"){ q=c; has=true; }
+      else if (/\s/.test(c)){ if (has||cur.length){ out.push(cur); cur=''; has=false; } }
+      else { cur+=c; has=true; }
+    }
+    if (has||cur.length) out.push(cur);
+    return out;
+  }
+  coerce(v){ if (typeof v!=='string') return v; try { return JSON.parse(v); } catch(e){ return v; } }
+  parseArgs(rest){
+    const a={};
+    for (let i=0;i<rest.length;i++){
+      const tok=rest[i];
+      if (tok==='--json'){ const v=rest[++i]; try { Object.assign(a, JSON.parse(v)); } catch(e){} continue; }
+      if (tok.slice(0,2)==='--'){
+        const key=tok.slice(2);
+        if (i+1<rest.length && String(rest[i+1]).slice(0,2)!=='--'){ a[key]=this.coerce(rest[++i]); }
+        else a[key]=true;
+      }
+    }
+    return a;
+  }
+  ts(){ return Math.floor(Date.now()/1000); }
+  hex(){ return Math.random().toString(16).slice(2,6); }
+  // ---- tool registry ----
+  reg(){
+    const num=(v,d)=>{ const n=Number(v); return Number.isFinite(n)?n:d; };
+    const ts=()=>this.ts();
+    const cap=(k)=>'~/lowlevel-computer-use-captures/'+k+'-'+ts()+'.png';
+    const mp4=()=>'~/lowlevel-computer-use-captures/rec-'+ts()+'.mp4';
+    const bg=(a)=> a.hwnd!=null || a.window_title!=null;
+    return {
+      get_screen_size:()=>({ok:true,width:2560,height:1440}),
+      get_cursor_position:()=>({ok:true,x:1287,y:733}),
+      mouse_move:(a)=>({ok:true,x:num(a.x,960),y:num(a.y,540)}),
+      mouse_click:(a)=>({obj:{ok:true,button:a.button||'left',clicks:num(a.clicks,1),x:num(a.x,960),y:num(a.y,540),target:bg(a)?'background':'foreground'},notes:bg(a)?['背景點擊，用 client 座標 / background click, client coords']:[]}),
+      mouse_drag:(a)=>({ok:true,end_x:num(a.end_x,400),end_y:num(a.end_y,400),button:a.button||'left'}),
+      mouse_scroll:(a)=>({ok:true,scrolled:num(a.amount,-3)}),
+      type_text:(a)=>{ const txt=a.text!=null?String(a.text):''; return {obj:{ok:true,typed_chars:txt.length,target:bg(a)?'background':'foreground'},notes:bg(a)?['WM_CHAR 送入去，個窗唔會彈出嚟 / WM_CHAR delivered, no focus change']:[]}; },
+      press_keys:(a)=>({ok:true,keys:Array.isArray(a.keys)?a.keys:(a.keys?[a.keys]:['ctrl','s'])}),
+      run_command:(a)=>{ const c=a.command!=null?String(a.command):''; const r=this.fakeShell(c); return {ok:true,returncode:r.code,stdout:r.out,stderr:'',timed_out:false}; },
+      list_windows:(a)=>{ let w=[{title:'Untitled - Notepad',handle:23924320,left:720,top:300,width:480,height:420,is_minimized:false},{title:'Command Prompt',handle:8391044,left:100,top:120,width:800,height:520,is_minimized:false},{title:'Mozilla Firefox',handle:5570210,left:0,top:0,width:2560,height:1440,is_maximized:true}]; const f=a.title_filter; if(f) w=w.filter(x=>x.title.toLowerCase().includes(String(f).toLowerCase())); return {ok:true,count:w.length,windows:w}; },
+      get_active_window:()=>({ok:true,window:{title:'Mozilla Firefox',handle:5570210,left:0,top:0,width:2560,height:1440,is_minimized:false,is_maximized:true,is_active:true}}),
+      move_window:(a)=>({ok:true,window:{handle:num(a.handle,23924320),left:num(a.x,100),top:num(a.y,100)}}),
+      resize_window:(a)=>({ok:true,window:{handle:num(a.handle,23924320),width:num(a.width,800),height:num(a.height,600)}}),
+      window_action:(a)=>({ok:true,action:a.action||'focus',window:{handle:num(a.handle,23924320)}}),
+      show_window:(a)=>({obj:{ok:true,hwnd:num(a.hwnd,23924320),visible:true},notes:['彈返出嚟畀你 login / brought forward for login']}),
+      hide_window:(a)=>({ok:true,hwnd:num(a.hwnd,23924320),visible:false,minimized:!!a.minimize}),
+      list_child_windows:(a)=>({ok:true,parent_hwnd:num(a.hwnd,23924320),count:2,children:[{handle:4523,class:'Edit',text:'',left:2,top:26,width:476,height:392,visible:true},{handle:4524,class:'msctls_statusbar32',text:'Ln 1, Col 1',left:0,top:398,width:480,height:22,visible:true}]}),
+      win_set_control_text:(a)=>({obj:{ok:true,target_hwnd:num(a.hwnd,4523),text_len:(a.text!=null?String(a.text).length:0)},notes:['WM_SETTEXT：背景 edit control 最穩陣 / most reliable background text']}),
+      win_send_keys:(a)=>({ok:true,window_hwnd:num(a.hwnd,23924320),keys:Array.isArray(a.keys)?a.keys:['ctrl','end']}),
+      list_processes:(a)=>{ let p=[{pid:1284,name:'chrome.exe',memory_mb:842.3,cpu_percent:4.1},{pid:9022,name:'Code.exe',memory_mb:611.8,cpu_percent:2.0},{pid:355,name:'explorer.exe',memory_mb:210.4,cpu_percent:0.3},{pid:12345,name:'notepad.exe',memory_mb:9.2,cpu_percent:0.0}]; const f=a.name_filter; if(f) p=p.filter(x=>x.name.toLowerCase().includes(String(f).toLowerCase())); return {ok:true,count:p.length,processes:p}; },
+      kill_process:(a)=>({obj:{ok:true,killed:[a.pid!=null?{pid:num(a.pid,12345),name:'notepad.exe'}:{pid:12345,name:a.name||'notepad.exe'}],count:1},notes:['⚠ destructive / 破壞性']}),
+      screenshot:(a)=>({obj:{ok:true,path:cap('screenshot'),width:bg(a)?480:2560,height:bg(a)?420:1440},notes:bg(a)?['PrintWindow：就算喺後面/縮細/離螢幕都影到 / captured even if hidden or off-screen']:[]}),
+      crop_image:(a)=>({ok:true,path:cap('crop'),width:num(a.width,400),height:num(a.height,300)}),
+      start_screen_recording:(a)=>({obj:{ok:true,path:mp4(),fps:num(a.fps,15),monitor:num(a.monitor,1),recording:true},notes:['喺背景錄緊，poll recording_status / recording in background']}),
+      recording_status:()=>({ok:true,recording:true,path:mp4(),frames:112,elapsed_seconds:7.4}),
+      stop_screen_recording:()=>({ok:true,path:mp4(),frames:112,duration_seconds:7.4}),
+      create_headless_desktop:(a)=>({obj:{ok:true,name:a.name||'LowLevelCUHeadless',handle:132049},notes:['隱形 Win32 桌面，唔會出現喺你螢幕 / off-screen desktop, never on your screen']}),
+      launch_on_headless_desktop:(a)=>({ok:true,desktop:a.name||'work',pid:24915,command:a.command||'notepad.exe'}),
+      list_headless_windows:(a)=>({ok:true,name:a.name||'work',count:1,windows:[{handle:2495156,title:'Untitled - Notepad',class:'Notepad',width:480,height:420}]}),
+      show_headless_desktop:(a)=>({obj:{ok:true,name:a.name||'work',visible:true},notes:['切去隱形桌面畀人 login / switched live screen for login']}),
+      hide_headless_desktop:(a)=>({obj:{ok:true,restored:true},notes:['切返正常桌面 / switched back to normal desktop']}),
+      close_headless_desktop:(a)=>({ok:true,name:a.name||'work',closed:true}),
+      wsl_status:()=>({ok:true,available:true,status:'Default Distribution: Ubuntu\nDefault Version: 2',version:'WSL version: 2.7.3.0\nKernel version: 6.6.87.2-1'}),
+      wsl_create_temp:(a)=>({obj:{ok:true,name:'llcu-tmp-'+ts()+'-'+this.hex(),install_dir:'~/.llcu/wsl',source:a.clone_from||'alpine-minirootfs',version:2},notes:['幾秒 download 咗 Alpine，你其他 distro 唔郁 / Alpine imported in seconds; your distros untouched']}),
+      wsl_run:(a)=>({ok:true,distro:a.distro||'llcu-tmp-…',returncode:0,stdout:a.command?'(ran) '+String(a.command).slice(0,48):'ok',stderr:''}),
+      wsl_destroy:(a)=>({obj:{ok:true,name:a.name||'llcu-tmp-…',destroyed:true},notes:['已經清走，唔可以還原 / removed, irreversible']}),
+      wsl_list_distros:()=>({ok:true,count:2,distros:[{name:'Ubuntu',state:'Running',version:2,default:true},{name:'Alpine',state:'Stopped',version:2,default:false}]}),
+      wsl_list_temp:()=>({ok:true,count:1,distros:[{name:'llcu-tmp-'+ts()+'-'+this.hex(),install_dir:'~/.llcu/wsl',source:'alpine',created_at:ts()}]}),
+      wsl_destroy_all_temp:()=>({obj:{ok:true,destroyed:['llcu-tmp-'+ts()+'-'+this.hex()],count:1},notes:['清晒所有臨時 distro，你其他 distro 唔郁 / removed all temp distros only']}),
+      linux_status:()=>({ok:true,display:':0',session_type:'x11',xdotool:true,wmctrl:true,xvfb:true,imagemagick:true}),
+      create_virtual_display:(a)=>{ const d=':'+num(a.display,99); return {obj:{ok:true,display:d,size:num(a.width,1280)+'x'+num(a.height,800)+'x'+num(a.depth,24),pid:24915},notes:['Xvfb 離螢幕顯示，唔會出現喺你螢幕 / off-screen Xvfb display']}; },
+      launch_on_virtual_display:(a)=>({ok:true,display:':'+num(a.display,99),pid:24916,command:a.command||'xterm'}),
+      list_virtual_display_windows:(a)=>({ok:true,count:1,windows:[{handle:29360131,title:'xterm',left:0,top:0,width:640,height:384}]}),
+      screenshot_virtual_display:(a)=>({ok:true,path:cap('vdisplay'),width:num(a.width,1280),height:num(a.height,800)}),
+      stop_virtual_display:(a)=>({obj:{ok:true,display:':'+num(a.display,99),stopped:true},notes:['停咗 Xvfb / Xvfb stopped']}),
+      is_admin:()=>({ok:true,is_admin:false,platform:'Windows'}),
+      run_command_as_admin:(a)=>({obj:{ok:true,returncode:0,output:'(elevated) ok',elevated_prompt:true},notes:['提權執行 (UAC) / elevated via UAC']}),
+      install_startup:(a)=>({obj:{ok:true,output:'SUCCESS: The scheduled task "LowLevelComputerUseMCP" has successfully been created.',task_name:'LowLevelComputerUseMCP',run_as_admin:true,mode:'http',endpoint:'http://'+(a.host||'127.0.0.1')+':'+num(a.port,8765)+'/mcp'},notes:['開機自動啟動，interactive logon trigger / logon scheduled task']}),
+      uninstall_startup:()=>({obj:{ok:true,output:'SUCCESS: The scheduled task "LowLevelComputerUseMCP" was successfully deleted.',task_name:'LowLevelComputerUseMCP'},notes:['要提權先移得到 / needs elevation']}),
+      startup_status:()=>({ok:true,installed:false,details:'NOT_INSTALLED',task_name:'LowLevelComputerUseMCP'}),
+      ahk_status:()=>({ok:true,installed:true,path:'C:\\Program Files\\AutoHotkey\\v2\\AutoHotkey64.exe',version:'v2'}),
+      run_ahk:(a)=>({obj:{ok:true,returncode:0,stdout:a.code?'(ran) '+String(a.code).slice(0,48):'',stderr:'',exe:'C:\\Program Files\\AutoHotkey\\v2\\AutoHotkey64.exe'},notes:['script 要 ExitApp；FileAppend 去 "*" 出 stdout / script must ExitApp, FileAppend to "*"']}),
+      ahk_control_send:(a)=>({obj:{ok:true,window:a.window||'ahk_exe notepad.exe'},notes:['AHK ControlSend：背景輸入最硬淨 / rock-solid background input']}),
+    };
+  }
+  fakeShell(c){
+    const s=(c||'').trim();
+    if (/^whoami/i.test(s)) return {out:'desktop\\claude',code:0};
+    if (/^echo\s+/i.test(s)) return {out:s.replace(/^echo\s+/i,''),code:0};
+    if (/^ver\b/i.test(s)) return {out:'Microsoft Windows [Version 10.0.22631.4169]',code:0};
+    if (/ipconfig/i.test(s)) return {out:'IPv4 Address. . . : 192.168.1.42',code:0};
+    if (/net session/i.test(s)) return {out:'There are no entries in the list.',code:0};
+    return {out:'ok',code:0};
+  }
+  // ---- json coloring ----
+  colorJson(obj){
+    const C=this.C;
+    const s=JSON.stringify(obj,null,2);
+    const re=/(\s+)|("(?:\\.|[^"\\])*")(?=\s*:)|("(?:\\.|[^"\\])*")|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)|([{}\[\],:])/g;
+    return s.split('\n').map(ln=>{
+      const spans=[]; let m, last=0; re.lastIndex=0;
+      while ((m=re.exec(ln))){
+        if (m.index>last) spans.push({t:ln.slice(last,m.index),c:C.txt});
+        if (m[1]!=null) spans.push({t:m[1],c:C.txt});
+        else if (m[2]!=null) spans.push({t:m[2],c:C.key});
+        else if (m[3]!=null) spans.push({t:m[3],c:C.str});
+        else if (m[4]!=null) spans.push({t:m[4],c:C.bool});
+        else if (m[5]!=null) spans.push({t:m[5],c:C.num});
+        else if (m[6]!=null) spans.push({t:m[6],c:C.punc});
+        last=re.lastIndex;
+      }
+      if (last<ln.length) spans.push({t:ln.slice(last),c:C.txt});
+      if (!spans.length) spans.push({t:'',c:C.txt});
+      return { spans };
+    });
+  }
+  echoLine(cmd){
+    const C=this.C;
+    const spans=[{t:'~/mcp ',c:C.dim},{t:'$ ',c:C.accent}];
+    const argv=this.tokenize(cmd);
+    if (!argv.length) spans.push({t:'',c:C.txt});
+    argv.forEach((tk,i)=>{
+      const c = i===0 ? C.cmd : (String(tk).slice(0,2)==='--' ? C.key : C.arg);
+      spans.push({t:(i?' ':'')+tk,c});
+    });
+    return { spans };
+  }
+  listOutput(){
+    const C=this.C; const out=[];
+    out.push(this.line({t:'53 tools',c:C.key},{t:' · 每個都返 ',c:C.txt},{t:'{ "ok": true, … }',c:C.str}));
+    out.push(this.blank());
+    for (const g of this.GROUPS){
+      out.push(this.line({t:'  '+g.zh,c:C.accent},{t:'   '+g.en,c:C.com}));
+      for (const name of g.tools){
+        const mt=this.META[name]||{zh:'',en:''};
+        out.push(this.line({t:'    '+name.padEnd(24,' '),c:'#bfe8cd'},{t:mt.zh+'  ',c:C.str},{t:mt.en,c:C.txt}));
+      }
+      out.push(this.blank());
+    }
+    return out;
+  }
+  helpOutput(){
+    const C=this.C;
+    return [
+      this.plain('用法 / usage:', C.str),
+      this.line({t:'  <tool>',c:'#bfe8cd'},{t:' --key value --key2 value2',c:C.txt}),
+      this.line({t:'  <tool>',c:'#bfe8cd'},{t:' --json ',c:C.txt},{t:'\'{"window_title":"Notepad"}\'',c:C.str}),
+      this.blank(),
+      this.plain('特別指令 / specials:  --list · help · clear', C.com),
+      this.plain('每個 tool 都返 { "ok": true, … } / every tool returns { "ok": true, … }', C.com),
+    ];
+  }
+  dispatch(cmd){
+    const C=this.C;
+    const argv=this.tokenize(cmd);
+    const name=argv[0];
+    if (name==='--list'||name==='list'||name==='ls') return this.listOutput();
+    if (name==='help'||name==='--help'||name==='?'||name==='man') return this.helpOutput();
+    const R=this.reg();
+    const fn=R[name];
+    if (!fn){
+      return [
+        this.line({t:'{ ',c:C.punc},{t:'"ok"',c:C.key},{t:': ',c:C.punc},{t:'false',c:C.warn},{t:', ',c:C.punc},{t:'"error"',c:C.key},{t:': ',c:C.punc},{t:'"unknown tool: '+String(name)+'"',c:C.warn},{t:' }',c:C.punc}),
+        this.comment('唔識呢個工具，打 --list 睇全部 / unknown — type --list to see all'),
+      ];
+    }
+    let r=fn(this.parseArgs(argv.slice(1)))||{ok:false};
+    let obj, notes=[];
+    if (r && r.obj){ obj=r.obj; notes=r.notes||[]; } else obj=r;
+    const out=this.colorJson(obj);
+    for (const n of notes) out.push(this.comment(n));
+    return out;
+  }
+  exec(raw){
+    const cmd=(raw||'').trim();
+    const name=this.tokenize(cmd)[0];
+    if (this.inputEl) this.inputEl.value='';
+    if (name==='clear'||name==='cls'){ this._scroll=true; this.setState({ lines:[], history:[...this.state.history,'clear'], hi:-1 }); return; }
+    const newLines=[ this.echoLine(cmd) ];
+    if (cmd!=='') newLines.push(...this.dispatch(cmd));
+    newLines.push(this.blank());
+    this._scroll=true;
+    this.setState(s=>({ lines:[...s.lines,...newLines], history: cmd?[...s.history,cmd]:s.history, hi:-1 }));
+  }
+  histNav(dir){
+    const h=this.state.history; if (!h.length||!this.inputEl) return;
+    let hi=this.state.hi;
+    if (hi===-1) hi = dir<0 ? h.length-1 : -1;
+    else hi = hi+dir;
+    if (hi>=h.length||hi<0){ hi=-1; this.inputEl.value=''; }
+    else this.inputEl.value=h[hi];
+    this.setState({ hi });
+    const el=this.inputEl;
+    requestAnimationFrame(()=>{ try { el.selectionStart=el.selectionEnd=el.value.length; } catch(e){} });
+  }
+  onKeyDown(e){
+    if (e.key==='Enter'){ e.preventDefault(); this.exec(this.inputEl.value); }
+    else if (e.key==='ArrowUp'){ e.preventDefault(); this.histNav(-1); }
+    else if (e.key==='ArrowDown'){ e.preventDefault(); this.histNav(1); }
+    else if ((e.key==='l'||e.key==='L') && e.ctrlKey){ e.preventDefault(); this._scroll=true; this.setState({lines:[]}); }
+  }
+  focusInput(){ if (this.inputEl) this.inputEl.focus(); }
+  // ---- lang ----
+  setLang(l){ this.lang=l; if (this.rootEl) this.rootEl.dataset.lang=l; try { localStorage.setItem('llcu-lang',l); } catch(e){} }
+  applyLang(){ if (this.rootEl) this.rootEl.dataset.lang=this.lang; }
+  componentDidMount(){
+    let l='en'; try { l=localStorage.getItem('llcu-lang')||'en'; } catch(e){}
+    this.setLang(l);
+    this.focusInput();
+    if (this.scrollEl) this.scrollEl.scrollTop=this.scrollEl.scrollHeight;
+  }
+  componentDidUpdate(){ if (this._scroll && this.scrollEl){ this.scrollEl.scrollTop=this.scrollEl.scrollHeight; this._scroll=false; } }
+  chips(){
+    const list=['--list','screenshot --monitor 1','list_windows --title_filter Notepad','win_set_control_text --hwnd 4523 --text "打字唔使 focus"','create_headless_desktop --name work','wsl_create_temp','mouse_click --x 960 --y 540 --clicks 2','clear'];
+    return list.map(cmd=>({ label:cmd, onClick:()=>{ this.exec(cmd); this.focusInput(); } }));
+  }
+  renderVals(){
+    return {
+      setRoot:(el)=>{ this.rootEl=el; this.applyLang(); },
+      setScroll:(el)=>{ this.scrollEl=el; },
+      setInput:(el)=>{ this.inputEl=el; },
+      onKeyDown:(e)=>this.onKeyDown(e),
+      focusRoot:()=>this.focusInput(),
+      lines:this.state.lines,
+      chips:this.chips(),
+      setEN:()=>this.setLang('en'), setZH:()=>this.setLang('zh'), setBoth:()=>this.setLang('both'),
+    };
+  }
+}
+</script>
+</body>
+</html>

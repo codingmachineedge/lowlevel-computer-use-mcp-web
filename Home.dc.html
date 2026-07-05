@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#0a0f0b;font-family:'JetBrains Mono','Noto Sans HK',monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(53,224,112,0.28)}
+  @keyframes blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  [data-lang="en"] .i-zh{display:none !important}
+  [data-lang="zh"] .i-en{display:none !important}
+  [data-lang="en"] .langbtn-en,[data-lang="zh"] .langbtn-zh,[data-lang="both"] .langbtn-both{background:#35e070 !important;color:#06120a !important;border-color:#35e070 !important}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" data-lang="en" style="position:relative;background:#0a0f0b;color:#5f9d76;font-family:'JetBrains Mono','Noto Sans HK',monospace;overflow:hidden;--accent:#35e070;--edge:#16301e;--dim:#5f9d76;--dim2:#3f6b4e;--glow:0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);">
+
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.016) 1px,transparent 1px);background-size:46px 46px;"></div>
+
+  <!-- NAV -->
+  <div style="position:sticky;top:0;z-index:30;background:rgba(9,14,10,0.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);">
+    <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:13px 34px;gap:14px;flex-wrap:wrap;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;flex:none;">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:var(--glow);"></span>
+        <span style="font-size:13.5px;font-weight:600;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:17px;font-size:11.5px;letter-spacing:0.5px;color:var(--dim2);">
+        <a href="Home.dc.html" style="color:var(--accent);">首頁 HOME</a>
+        <a href="Wiki.dc.html" style-hover="color:var(--accent);">百科 WIKI</a>
+        <a href="Docs.dc.html" style-hover="color:var(--accent);">文檔 DOCS</a>
+        <a href="Install.dc.html" style-hover="color:var(--accent);">安裝 INSTALL</a>
+        <a href="Terminal.dc.html" style-hover="color:var(--accent);">模擬器 TERM</a>
+        <a href="Videos.dc.html" style-hover="color:var(--accent);">影片 VIDEOS</a>
+        <div style="display:flex;align-items:center;gap:0;border:1px solid var(--edge);border-radius:7px;overflow:hidden;margin-left:2px;">
+          <button class="langbtn-en" onClick="{{ setEN }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">EN</button>
+          <button class="langbtn-zh" onClick="{{ setZH }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">粵</button>
+          <button class="langbtn-both" onClick="{{ setBoth }}" style="border:0;background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">雙</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section style="position:relative;z-index:4;max-width:1280px;margin:0 auto;padding:66px 34px 30px;">
+    <div style="font-size:13.5px;color:var(--dim2);margin:0 0 20px;"><span style="color:var(--accent);">~/mcp</span> $ lowlevel-computer-use-mcp<span style="display:inline-block;width:9px;height:16px;background:var(--accent);margin-left:6px;vertical-align:-2px;animation:blink 1.1s step-end infinite;box-shadow:var(--glow);"></span></div>
+
+    <h1 class="i-en" style="margin:0;font-size:60px;line-height:1.04;font-weight:800;letter-spacing:-1.4px;color:#e9fff0;">Raw desktop control,<br>exposed as <span style="color:var(--accent);text-shadow:var(--glow);">MCP tools</span>.</h1>
+    <h1 class="i-zh" style="margin:0;font-size:52px;line-height:1.1;font-weight:900;letter-spacing:-0.5px;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">電腦底層操控權，<br>成個變晒 <span style="color:var(--accent);text-shadow:var(--glow);">MCP 工具</span>。</h1>
+
+    <p class="i-en" style="margin:22px 0 0;font-size:17px;line-height:1.6;color:var(--dim);max-width:772px;">Mouse, keyboard, windows, processes, screenshots &amp; shell — driven by Claude&nbsp;Code, Codex or Claude&nbsp;Desktop. In the background. Even headless. On Windows, Linux and WSL.</p>
+    <p class="i-zh" style="margin:22px 0 0;font-size:16.5px;line-height:1.68;color:var(--dim);max-width:772px;font-family:'Noto Sans HK',sans-serif;">滑鼠、鍵盤、視窗、程序、影相同 shell，全部掉畀 Claude&nbsp;Code、Codex、Claude&nbsp;Desktop 隔空玩。喺背景靜雞雞做，headless 都得。你繼續 hea，啲嘢佢幫你搞掂晒。Windows · Linux · WSL 通殺。</p>
+
+    <!-- ONE-SHOT INSTALL -->
+    <div style="margin-top:30px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:9px;flex-wrap:wrap;">
+        <span class="i-en" style="font-size:11px;letter-spacing:2px;color:var(--accent);">◢ UP AND RUNNING IN A MINUTE</span>
+        <span class="i-zh" style="font-size:12px;letter-spacing:1px;color:var(--accent);font-family:'Noto Sans HK',sans-serif;">◢ 一分鐘上手，一 Take 過</span>
+        <span style="font-size:10.5px;letter-spacing:1px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:3px 9px;">ONE STEP · 自動裝 git + uv</span>
+      </div>
+      <div style="display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:440px;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:15px 18px;font-size:12.5px;line-height:1.9;color:#cfeed9;white-space:pre-wrap;word-break:break-word;"><span style="color:var(--dim2);"># Windows PowerShell · 貼上去撳 Enter 就得，git 同 uv 冇裝都會自動裝</span>
+irm https://astral.sh/uv/install.ps1 | iex; if(!(gcm git -ea 0)){ winget install -e --id Git.Git --silent --accept-source-agreements --accept-package-agreements }; git clone https://github.com/codingmachineedge/lowlevel-computer-use-mcp "$HOME\GitHub\lowlevel-computer-use-mcp"; cd "$HOME\GitHub\lowlevel-computer-use-mcp"; uv sync; uv run lowlevel-computer-use-mcp-installer</div>
+        <button data-copy="oneShotPS" data-label="COPY · 複製" onClick="{{ copyKey }}" style="flex:none;align-self:stretch;min-width:150px;border:1px solid var(--edge);background:#0d150f;border-radius:10px;color:var(--accent);font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY · 複製</button>
+      </div>
+      <div class="i-en" style="margin-top:9px;font-size:12px;color:var(--dim2);">One step, touchless: auto-installs uv &amp; git → clone → uv sync → auto-registers Claude&nbsp;Code &amp; Codex.</div>
+      <div class="i-zh" style="margin-top:9px;font-size:12.5px;color:var(--dim2);font-family:'Noto Sans HK',sans-serif;">一步過，唔使郁手指：自動裝 uv 同 git → clone 落嚟 → uv sync → 幫你自動接駁 Claude&nbsp;Code 同 Codex。</div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:24px;">
+      <a href="Install.dc.html" style="font-size:12.5px;letter-spacing:0.5px;background:var(--accent);color:#06120a;font-weight:700;border-radius:8px;padding:11px 17px;">安裝方法全集 ALL INSTALLERS →</a>
+      <a href="Terminal.dc.html" style="font-size:12.5px;letter-spacing:0.5px;border:1px solid var(--edge);color:#cfeed9;border-radius:8px;padding:11px 17px;" style-hover="border-color:var(--accent);color:var(--accent);">試玩模擬器 TRY THE TERMINAL</a>
+      <a href="Wiki.dc.html" style="font-size:12.5px;letter-spacing:0.5px;border:1px solid var(--edge);color:#cfeed9;border-radius:8px;padding:11px 17px;" style-hover="border-color:var(--accent);color:var(--accent);">睇百科 READ THE WIKI</a>
+    </div>
+  </section>
+
+  <!-- MINECRAFT BAND -->
+  <section style="position:relative;z-index:4;max-width:1280px;margin:0 auto;padding:12px 34px 6px;">
+    <div style="background:radial-gradient(120% 160% at 12% 0%, color-mix(in srgb, var(--accent) 12%, #0b120d) 0%, #0a0f0b 62%);border:1px solid color-mix(in srgb, var(--accent) 32%, var(--edge));border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:1.12fr 0.88fr;gap:28px;align-items:center;box-shadow:0 0 60px -26px color-mix(in srgb, var(--accent) 45%, transparent);">
+      <div>
+        <div style="font-size:12px;letter-spacing:2px;color:var(--accent);">◢ 唔阻你 · WE STAY OUT OF YOUR WAY</div>
+        <div class="i-en" style="margin-top:12px;font-size:26px;font-weight:800;line-height:1.28;color:#eaffef;">Keep playing Minecraft while<br>we drive your computer.</div>
+        <div class="i-zh" style="margin-top:12px;font-size:25px;font-weight:900;line-height:1.32;color:#eaffef;font-family:'Noto Sans HK',sans-serif;">你照打你嘅 Minecraft,<br>部電腦交畀我哋喺背景搞。</div>
+        <div class="i-en" style="margin-top:10px;font-size:15px;line-height:1.55;color:var(--dim);">The agent works through <span style="color:#cfeed9;">background targeting</span> (no focus steal) and an <span style="color:#cfeed9;">off-screen desktop</span> — your mouse, keyboard and screen stay 100% yours.</div>
+        <div class="i-zh" style="margin-top:10px;font-size:14.5px;line-height:1.62;color:var(--dim);font-family:'Noto Sans HK',sans-serif;">秘訣係 <span style="color:#cfeed9;">背景操控</span>（唔使 focus 個窗，直接 send Win32 message）加 <span style="color:#cfeed9;">隱形桌面</span>（app 收埋喺你睇唔到嘅 desktop 度行）。你隻滑鼠、個 keyboard、個 mon 完全冇人搶，做嘢做到你唔覺。</div>
+      </div>
+      <div style="border-left:1px solid var(--edge);padding-left:24px;display:flex;flex-direction:column;gap:13px;">
+        <div><div style="font-size:11.5px;color:var(--accent);letter-spacing:1px;">◢ 背景 BACKGROUND</div><div style="font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.5;"><span class="i-en">Click &amp; type into any window without focusing it.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">打字撳掣都唔搶焦點，個窗喺後面照食。</span></div></div>
+        <div><div style="font-size:11.5px;color:var(--accent);letter-spacing:1px;">◢ 隱形 HEADLESS</div><div style="font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.5;"><span class="i-en">Real GUI apps on an off-screen desktop.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">真 GUI app 喺離螢幕嘅桌面靜靜行。</span></div></div>
+        <a href="Wiki.dc.html#background" style="font-size:11.5px;color:var(--accent);letter-spacing:0.5px;margin-top:2px;" style-hover="text-decoration:underline;">點做到？睇百科 → HOW · WIKI →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INSIDE -->
+  <section style="position:relative;z-index:4;max-width:1280px;margin:0 auto;padding:40px 34px 20px;">
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+      <span style="font-size:12px;letter-spacing:2.5px;color:var(--accent);">◢ 5 頁 · EXPLORE</span>
+      <span class="i-en" style="font-size:14px;color:var(--dim2);">Split into pages so you're not scrolling forever.</span>
+      <span class="i-zh" style="font-size:14px;color:var(--dim2);font-family:'Noto Sans HK',sans-serif;">拆咗做幾頁，唔使 scroll 到天荒地老。</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <a href="Wiki.dc.html" style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:20px;transition:all .14s;display:block;" style-hover="border-color:var(--accent);background:#0d150f;">
+        <div style="font-size:11px;color:var(--dim2);">01</div>
+        <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;">百科 · Wiki</div>
+        <div style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55;"><span class="i-en">Every feature &amp; all 53 tools, explained super-deep.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">每個功能同 53 個工具，講到冚唪唥。</span></div>
+      </a>
+      <a href="Docs.dc.html" style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:20px;transition:all .14s;display:block;" style-hover="border-color:var(--accent);background:#0d150f;">
+        <div style="font-size:11px;color:var(--dim2);">02</div>
+        <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;">文檔 · Docs</div>
+        <div style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55;"><span class="i-en">Exact parameters, workflows, platform gotchas.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">每個參數、流程、平台伏位，一次過講清。</span></div>
+      </a>
+      <a href="Install.dc.html" style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:20px;transition:all .14s;display:block;" style-hover="border-color:var(--accent);background:#0d150f;">
+        <div style="font-size:11px;color:var(--dim2);">03</div>
+        <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;">安裝 · Install</div>
+        <div style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55;"><span class="i-en">One-shot copy buttons for Claude Code, Codex, OpenCode + VM script.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">Claude Code、Codex、OpenCode 一撳複製，仲有 VM 一鍵 script。</span></div>
+      </a>
+      <a href="Terminal.dc.html" style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:20px;transition:all .14s;display:block;" style-hover="border-color:var(--accent);background:#0d150f;">
+        <div style="font-size:11px;color:var(--dim2);">04</div>
+        <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;">模擬器 · Terminal</div>
+        <div style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55;"><span class="i-en">Type real tool commands, get live JSON back.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">打真嘅工具指令，即刻返 JSON 畀你睇。</span></div>
+      </a>
+      <a href="Videos.dc.html" style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:20px;transition:all .14s;display:block;" style-hover="border-color:var(--accent);background:#0d150f;">
+        <div style="font-size:11px;color:var(--dim2);">05</div>
+        <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;">影片 · Videos</div>
+        <div style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55;"><span class="i-en">Animated explainers of the killer features.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">殺手級功能嘅動畫講解，睇住就明。</span></div>
+      </a>
+      <div style="background:linear-gradient(135deg,#0d150f,#0a0f0b);border:1px dashed var(--edge);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:11px;color:var(--dim2);letter-spacing:1px;">⚠ 安全 · SAFETY</div>
+        <div style="font-size:12.5px;color:#d9c9a4;margin-top:7px;line-height:1.55;"><span class="i-en">Real, unsandboxed actions. Run it in a VM.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">真實冇沙盒操作，開部 VM 嚟玩至穩陣。</span></div>
+        <a href="Install.dc.html#vm" style="font-size:11.5px;color:var(--accent);margin-top:8px;" style-hover="text-decoration:underline;">VirtualBox / VMware →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section style="position:relative;z-index:4;border-top:1px solid var(--edge);margin-top:34px;background:#070b08;">
+    <div style="max-width:1280px;margin:0 auto;padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--dim2);">
+      <span>© 2026 · MIT · stdio &amp; http · 53 tools</span>
+      <span style="color:#f2b23a;"><span class="i-en">⚠ Performs real, unsandboxed actions on the host</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">⚠ 會喺你部機做真嘢，冇沙盒</span></span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.lang = 'en';
+    this._t = {};
+    this.snippets = {
+      oneShotPS: 'irm https://astral.sh/uv/install.ps1 | iex; if(!(gcm git -ea 0)){ winget install -e --id Git.Git --silent --accept-source-agreements --accept-package-agreements }; git clone https://github.com/codingmachineedge/lowlevel-computer-use-mcp "$HOME\\GitHub\\lowlevel-computer-use-mcp"; cd "$HOME\\GitHub\\lowlevel-computer-use-mcp"; uv sync; uv run lowlevel-computer-use-mcp-installer'
+    };
+  }
+  componentDidMount(){
+    let l = 'en';
+    try { l = localStorage.getItem('llcu-lang') || 'en'; } catch(e) {}
+    this.setLang(l);
+  }
+  setLang(l){
+    this.lang = l;
+    if (this.rootEl) this.rootEl.dataset.lang = l;
+    try { localStorage.setItem('llcu-lang', l); } catch(e) {}
+  }
+  applyLang(){ if (this.rootEl) this.rootEl.dataset.lang = this.lang; }
+  doCopy(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => this._fallbackCopy(txt));
+    } else this._fallbackCopy(txt);
+  }
+  _fallbackCopy(txt){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  copyKey(e){
+    const btn = e.currentTarget;
+    const k = btn.dataset.copy;
+    const txt = this.snippets[k] || '';
+    this.doCopy(txt);
+    const lab = btn.getAttribute('data-label') || 'COPY';
+    btn.textContent = 'COPIED \u2713 \u00b7 \u5df2\u8907\u88fd';
+    btn.style.background = '#35e070'; btn.style.color = '#06120a';
+    clearTimeout(this._t[k]);
+    this._t[k] = setTimeout(() => { btn.textContent = lab; btn.style.background = ''; btn.style.color = ''; }, 1500);
+  }
+  renderVals(){
+    return {
+      setRoot: (el) => { this.rootEl = el; this.applyLang(); },
+      setEN: () => this.setLang('en'),
+      setZH: () => this.setLang('zh'),
+      setBoth: () => this.setLang('both'),
+      copyKey: (e) => this.copyKey(e),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#0a0f0b;font-family:'JetBrains Mono','Noto Sans HK',monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(53,224,112,0.28)}
+  [data-lang="en"] .i-zh{display:none !important}
+  [data-lang="zh"] .i-en{display:none !important}
+  [data-lang="en"] .langbtn-en,[data-lang="zh"] .langbtn-zh,[data-lang="both"] .langbtn-both{background:#35e070 !important;color:#06120a !important;border-color:#35e070 !important}
+  .toc a:hover{color:#35e070 !important}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" data-lang="en" style="position:relative;background:#0a0f0b;color:#5f9d76;font-family:'JetBrains Mono','Noto Sans HK',monospace;--accent:#35e070;--edge:#16301e;--dim:#5f9d76;--dim2:#3f6b4e;--glow:0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);">
+
+  <!-- NAV -->
+  <div style="position:sticky;top:0;z-index:40;background:rgba(9,14,10,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;gap:14px;flex-wrap:wrap;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;flex:none;">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:var(--glow);"></span>
+        <span style="font-size:13.5px;font-weight:600;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:17px;font-size:11.5px;letter-spacing:0.5px;color:var(--dim2);">
+        <a href="Home.dc.html" style-hover="color:var(--accent);">首頁 HOME</a>
+        <a href="Wiki.dc.html" style="color:var(--accent);">百科 WIKI</a>
+        <a href="Docs.dc.html" style-hover="color:var(--accent);">文檔 DOCS</a>
+        <a href="Install.dc.html" style-hover="color:var(--accent);">安裝 INSTALL</a>
+        <a href="Terminal.dc.html" style-hover="color:var(--accent);">模擬器 TERM</a>
+        <a href="Videos.dc.html" style-hover="color:var(--accent);">影片 VIDEOS</a>
+        <div style="display:flex;align-items:center;gap:0;border:1px solid var(--edge);border-radius:7px;overflow:hidden;margin-left:2px;">
+          <button class="langbtn-en" onClick="{{ setEN }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">EN</button>
+          <button class="langbtn-zh" onClick="{{ setZH }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">粵</button>
+          <button class="langbtn-both" onClick="{{ setBoth }}" style="border:0;background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">雙</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:224px 1fr;gap:0;">
+
+    <!-- TOC -->
+    <aside class="toc" style="position:sticky;top:53px;align-self:start;height:calc(100vh - 53px);overflow-y:auto;border-right:1px solid var(--edge);padding:26px 18px 40px;font-size:12px;line-height:1;">
+      <div style="color:var(--dim2);letter-spacing:2px;font-size:10.5px;margin-bottom:12px;">目錄 · CONTENTS</div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <a href="#overview" style="color:var(--dim);padding:6px 8px;border-radius:6px;">01 · 概覽 Overview</a>
+        <a href="#contract" style="color:var(--dim);padding:6px 8px;border-radius:6px;">02 · JSON 契約 Contract</a>
+        <a href="#mouse" style="color:var(--dim);padding:6px 8px;border-radius:6px;">03 · 滑鼠鍵盤 Input</a>
+        <a href="#windows" style="color:var(--dim);padding:6px 8px;border-radius:6px;">04 · 視窗 Windows</a>
+        <a href="#background" style="color:var(--dim);padding:6px 8px;border-radius:6px;">05 · 背景操控 Background</a>
+        <a href="#processes" style="color:var(--dim);padding:6px 8px;border-radius:6px;">06 · 程序 Processes</a>
+        <a href="#screen" style="color:var(--dim);padding:6px 8px;border-radius:6px;">07 · 螢幕 Screen</a>
+        <a href="#headless" style="color:var(--dim);padding:6px 8px;border-radius:6px;">08 · 隱形桌面 Headless</a>
+        <a href="#linux" style="color:var(--dim);padding:6px 8px;border-radius:6px;">09 · Linux / Xvfb</a>
+        <a href="#ahk" style="color:var(--dim);padding:6px 8px;border-radius:6px;">10 · AutoHotkey</a>
+        <a href="#wsl" style="color:var(--dim);padding:6px 8px;border-radius:6px;">11 · 臨時 WSL</a>
+        <a href="#admin" style="color:var(--dim);padding:6px 8px;border-radius:6px;">12 · 管理員開機 Admin</a>
+        <a href="#cheap" style="color:var(--dim);padding:6px 8px;border-radius:6px;">13 · Cheap 版</a>
+        <a href="#macros" style="color:var(--dim);padding:6px 8px;border-radius:6px;">14 · 巨集 Macros</a>
+        <a href="#platforms" style="color:var(--dim);padding:6px 8px;border-radius:6px;">15 · 平台 Platforms</a>
+        <a href="#safety" style="color:var(--dim);padding:6px 8px;border-radius:6px;">16 · 安全 Safety</a>
+        <a href="#faq" style="color:var(--dim);padding:6px 8px;border-radius:6px;">17 · FAQ</a>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main style="padding:34px 40px 80px;min-width:0;">
+
+      <div style="font-size:12px;letter-spacing:2.5px;color:var(--accent);">◢ 百科全書 · THE WIKI</div>
+      <h1 class="i-en" style="margin:10px 0 0;font-size:40px;line-height:1.06;font-weight:800;letter-spacing:-1px;color:#e9fff0;">Everything it can drive.</h1>
+      <h1 class="i-zh" style="margin:10px 0 0;font-size:36px;line-height:1.12;font-weight:900;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">佢可以搞掂嘅所有嘢。</h1>
+      <p class="i-en" style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--dim);max-width:760px;">11 capability groups, 53 tools, one JSON contract. This is the deep dive — how each piece actually works, when to reach for it, and the gotchas nobody tells you.</p>
+      <p class="i-zh" style="margin:14px 0 0;font-size:14.5px;line-height:1.7;color:var(--dim);max-width:760px;font-family:'Noto Sans HK',sans-serif;">11 組功能、53 個工具、一個 JSON 契約。呢度講到最深 —— 每樣嘢實際點運作、幾時用、同埋啲冇人話你知嘅伏位。</p>
+
+      <!-- 01 OVERVIEW -->
+      <section id="overview" style="scroll-margin-top:66px;margin-top:40px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">01 · 概覽 OVERVIEW</div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">What it is</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">A low-level computer-use MCP server. It exposes raw desktop control — mouse, keyboard, windows, processes, screenshots, shell — to any MCP client (Claude Code, Codex, Claude Desktop). The twist is it can do all of that <span style="color:#cfeed9;">in the background</span> and even <span style="color:#cfeed9;">headless</span>, on Windows, Linux and WSL.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">一個電腦底層操控嘅 MCP server。將滑鼠、鍵盤、視窗、程序、影相、shell 呢啲原始控制，開放畀任何 MCP client（Claude Code、Codex、Claude Desktop）。勁嘅位係 —— 佢可以喺 <span style="color:#cfeed9;">背景</span> 甚至 <span style="color:#cfeed9;">headless</span> 咁做晒呢啲嘢，Windows、Linux、WSL 通殺。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;">
+          <span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">mouse</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">keyboard</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">windows</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">processes</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">screenshots</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">recording</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">background</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">headless</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">admin</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">autohotkey</span><span style="font-size:11.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px;">wsl</span>
+        </div>
+      </section>
+
+      <!-- 02 CONTRACT -->
+      <section id="contract" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">02 · JSON 契約 THE CONTRACT</div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">One shape, every tool</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">Every one of the 53 tools returns a JSON string. Success is <span style="color:var(--accent);">{ "ok": true, … }</span>; failure is <span style="color:#f2b23a;">{ "ok": false, "error": "…" }</span>. Always read <span style="color:#cfeed9;">ok</span> before trusting the rest.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">全部 53 個工具都返一個 JSON string。成功係 <span style="color:var(--accent);">{ "ok": true, … }</span>；失敗係 <span style="color:#f2b23a;">{ "ok": false, "error": "…" }</span>。信其他嘢之前，一定要先睇 <span style="color:#cfeed9;">ok</span>。</p>
+        <div style="margin-top:14px;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.7;color:#cfeed9;white-space:pre-wrap;">› screenshot { "window_title": "Notepad" }
+{ "ok": true, "path": "~/captures/notepad.png", "width": 1280, "height": 720 }</div>
+        <a href="Terminal.dc.html" style="display:inline-block;margin-top:12px;font-size:12px;color:var(--accent);" style-hover="text-decoration:underline;">▶ 去模擬器試真嘅 · try it in the terminal →</a>
+      </section>
+
+      <!-- 03 MOUSE -->
+      <section id="mouse" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">03 · 滑鼠 · 鍵盤 · INPUT <span style="color:var(--dim2);">— WIN · LINUX</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Mouse &amp; keyboard</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">Query <span style="color:#cfeed9;">screen dimensions</span> and the <span style="color:#cfeed9;">current cursor position</span>; move, click (single / double / right / middle), drag and scroll at exact coordinates; type text and press hotkey combos like Ctrl+C or Alt+Tab. Foreground tools use <span style="color:#cfeed9;">screen</span> pixels.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">查 <span style="color:#cfeed9;">螢幕尺寸</span> 同 <span style="color:#cfeed9;">當前游標位置</span>；郁、撳（單 / 雙 / 右 / 中）、拖、滾輪，全部去到準確座標；打字同撳快捷鍵（Ctrl+C、Alt+Tab 咁）。前景工具用 <span style="color:#cfeed9;">螢幕</span> 像素。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">get_screen_size · get_cursor_position · mouse_move · mouse_click · mouse_drag · mouse_scroll · type_text · press_keys</div>
+      </section>
+
+      <!-- 04 WINDOWS -->
+      <section id="windows" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">04 · 視窗 · WINDOWS <span style="color:var(--dim2);">— WIN · LINUX</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Window management</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">List every top-level window with its title, handle and geometry; move, resize, focus, minimize, maximize, restore, close. Plus <span style="color:#cfeed9;">show / hide</span> — bring a hidden window forward for a login, then tuck it away again.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">列出每個頂層視窗嘅標題、handle、位置大細；郁、改大細、focus、縮細、放大、還原、關。仲有 <span style="color:#cfeed9;">show / hide</span> —— 需要 login 就彈返個窗出嚟，用完再收埋。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">list_windows · get_active_window · move_window · resize_window · window_action · show_window · hide_window</div>
+      </section>
+
+      <!-- 05 BACKGROUND -->
+      <section id="background" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">05 · 背景操控 · BACKGROUND TARGETING <span style="color:var(--dim2);">— 招牌功能</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Drive a window without focusing it</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:820px;">Pass <span style="color:var(--accent);">hwnd</span> or <span style="color:var(--accent);">window_title</span> to <span style="color:#cfeed9;">mouse_click</span>, <span style="color:#cfeed9;">type_text</span> or <span style="color:#cfeed9;">screenshot</span>. Input is delivered by Win32 message (PostMessage / WM_CHAR / WM_SETTEXT) and capture uses <span style="color:#cfeed9;">PrintWindow</span> — so the target never has to come forward, even minimized or off-screen. This is the trick behind “keep playing Minecraft”. Background clicks use <span style="color:#cfeed9;">client</span> coords.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:820px;font-family:'Noto Sans HK',sans-serif;">將 <span style="color:var(--accent);">hwnd</span> 或者 <span style="color:var(--accent);">window_title</span> 傳去 <span style="color:#cfeed9;">mouse_click</span>、<span style="color:#cfeed9;">type_text</span> 或者 <span style="color:#cfeed9;">screenshot</span>。輸入用 Win32 message 送（PostMessage / WM_CHAR / WM_SETTEXT），影相用 <span style="color:#cfeed9;">PrintWindow</span> —— 個目標窗完全唔使彈出嚟，就算縮咗細或者離晒螢幕都得。呢個就係「照打 Minecraft」嘅秘訣。背景撳掣用 <span style="color:#cfeed9;">client</span> 座標。</p>
+        <div style="margin-top:14px;font-size:12.5px;line-height:1.6;color:#d9c9a4;border-left:2px solid var(--edge);padding-left:14px;"><span class="i-en">Caveat: apps using raw / DirectInput ignore synthetic messages. For those, reach for <span style="color:#cfeed9;">win_set_control_text</span> or the AutoHotkey <span style="color:#cfeed9;">ahk_control_send</span> tool.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">伏位：用 raw / DirectInput 嘅 app 會唔理呢啲合成 message。嗰啲情況用 <span style="color:#cfeed9;">win_set_control_text</span> 或者 AutoHotkey 嘅 <span style="color:#cfeed9;">ahk_control_send</span>。</span></div>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">list_child_windows · win_set_control_text · win_send_keys</div>
+      </section>
+
+      <!-- 06 PROCESSES -->
+      <section id="processes" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">06 · 程序 · PROCESSES <span style="color:var(--dim2);">— WIN · LINUX</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">List &amp; kill processes</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">List everything running with pid, name, memory and CPU (sortable, filterable); kill by pid or by exact name, gracefully or forced. <span style="color:#f2b23a;">kill_process</span> is destructive.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">列出所有行緊嘅程序，有 pid、名、記憶體、CPU（可排序、可篩選）；用 pid 或者準確個名殺，可以溫柔 terminate 或者硬 kill。<span style="color:#f2b23a;">kill_process</span> 係破壞性。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">list_processes · kill_process</div>
+      </section>
+
+      <!-- 07 SCREEN -->
+      <section id="screen" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">07 · 螢幕 · 影相 · 錄影 · SCREEN</div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Screenshots &amp; recording</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">Capture all monitors, one monitor, a pixel region, or a single window via <span style="color:#cfeed9;">PrintWindow</span> (even occluded). Crop any saved image. Record a monitor or region to mp4 in the background — start, poll status, stop.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">影全部 mon、一個 mon、一個像素區域，或者用 <span style="color:#cfeed9;">PrintWindow</span> 影單一個窗（畀人遮住都影到）。裁任何存咗嘅相。喺背景將一個 mon 或者區域錄成 mp4 —— 開始、查狀態、停。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">screenshot · crop_image · start_screen_recording · recording_status · stop_screen_recording</div>
+      </section>
+
+      <!-- 08 HEADLESS -->
+      <section id="headless" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">08 · 隱形桌面 · HEADLESS GUI <span style="color:var(--dim2);">— WINDOWS</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Headless — but with a real desktop</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:820px;">A headless desktop is a separate Win32 desktop in the same window station. Launch real GUI apps onto it and they have a real GUI but never appear on your visible screen — automate and screenshot them the whole time via the background tools. When a step needs a human sign-in, <span style="color:#cfeed9;">show_headless_desktop</span> uses SwitchDesktop to flip the live screen to it; <span style="color:#cfeed9;">hide_headless_desktop</span> flips back.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:820px;font-family:'Noto Sans HK',sans-serif;">隱形桌面係同一個 window station 入面另一個 Win32 desktop。將真 GUI app 開落去，佢哋有真界面但係永遠唔會出現喺你睇到嘅螢幕 —— 全程用背景工具去操控同影相。到有步驟要真人 login，<span style="color:#cfeed9;">show_headless_desktop</span> 用 SwitchDesktop 將現場畫面切過去；<span style="color:#cfeed9;">hide_headless_desktop</span> 切返。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">create_headless_desktop · launch_on_headless_desktop · list_headless_windows · show_headless_desktop · hide_headless_desktop · close_headless_desktop</div>
+      </section>
+
+      <!-- 09 LINUX -->
+      <section id="linux" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">09 · LINUX · X11 / XVFB <span style="color:var(--dim2);">— LINUX</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Native X11, plus virtual displays</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:820px;">On Linux the same tools work natively — window mgmt, background input and per-window capture use <span style="color:#cfeed9;">xdotool / wmctrl / ImageMagick</span>; <span style="color:#cfeed9;">hwnd</span> is an X11 window id. For headless-with-GUI, start an <span style="color:#cfeed9;">Xvfb</span> virtual display and route input to it with the <span style="color:#cfeed9;">display</span> field.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:820px;font-family:'Noto Sans HK',sans-serif;">喺 Linux 一樣工具原生行 —— 視窗管理、背景輸入、單窗影相用 <span style="color:#cfeed9;">xdotool / wmctrl / ImageMagick</span>；<span style="color:#cfeed9;">hwnd</span> 係 X11 window id。要 headless GUI 就開個 <span style="color:#cfeed9;">Xvfb</span> 虛擬顯示器，用 <span style="color:#cfeed9;">display</span> 欄位將輸入 route 過去。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">linux_status · create_virtual_display · launch_on_virtual_display · list_virtual_display_windows · screenshot_virtual_display · stop_virtual_display</div>
+      </section>
+
+      <!-- 10 AHK -->
+      <section id="ahk" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">10 · AUTOHOTKEY <span style="color:var(--dim2);">— WINDOWS</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Rock-solid background input</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">When PostMessage isn't enough, AutoHotkey's <span style="color:#cfeed9;">ControlSend / ControlClick</span> drive background windows very reliably, and <span style="color:#cfeed9;">run_ahk</span> is a full scripting escape hatch. Install with <span style="color:#cfeed9;">winget install AutoHotkey.AutoHotkey</span>.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">當 PostMessage 唔夠力，AutoHotkey 嘅 <span style="color:#cfeed9;">ControlSend / ControlClick</span> 驅動背景窗好穩陣，<span style="color:#cfeed9;">run_ahk</span> 就係完整 scripting 後門。用 <span style="color:#cfeed9;">winget install AutoHotkey.AutoHotkey</span> 裝。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">ahk_status · run_ahk · ahk_control_send</div>
+      </section>
+
+      <!-- 11 WSL -->
+      <section id="wsl" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">11 · 臨時 WSL · EPHEMERAL WSL <span style="color:var(--dim2);">— WINDOWS</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Throwaway Linux boxes</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">On a Windows host, spin up a throwaway Alpine distro in seconds (downloaded minirootfs), run Linux commands, tear it down — your existing distros are untouched. You can also clone an existing distro. Always pair <span style="color:#cfeed9;">create</span> with <span style="color:#cfeed9;">destroy</span>.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">喺 Windows host 上面，幾秒開個用完即棄嘅 Alpine distro（download minirootfs），行 Linux 指令，然後拆咗佢 —— 你原本啲 distro 完全唔郁。都可以 clone 現有 distro。記住 <span style="color:#cfeed9;">create</span> 一定要配 <span style="color:#cfeed9;">destroy</span>。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">wsl_status · wsl_list_distros · wsl_create_temp · wsl_run · wsl_list_temp · wsl_destroy · wsl_destroy_all_temp</div>
+      </section>
+
+      <!-- 12 ADMIN -->
+      <section id="admin" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">12 · Shell · 管理員 · 開機 · SHELL, ADMIN &amp; BOOT <span style="color:var(--dim2);">— WINDOWS</span></div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Shell, elevation &amp; auto-start</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:820px;">Run a shell command with <span style="color:#cfeed9;">run_command</span> — it returns <span style="color:#cfeed9;">returncode / stdout / stderr / timed_out</span>, with optional cwd and timeout. Per-command UAC elevation via <span style="color:#cfeed9;">run_command_as_admin</span>, or run the whole server elevated. Register a logon Scheduled Task with <span style="color:#cfeed9;">install_startup</span> (admin + HTTP by default) so it comes back on every login — the basis for driving the box <span style="color:#cfeed9;">fully remotely</span>. It uses an interactive logon trigger so the desktop tools keep session access.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:820px;font-family:'Noto Sans HK',sans-serif;">用 <span style="color:#cfeed9;">run_command</span> 行 shell 指令 —— 返 <span style="color:#cfeed9;">returncode / stdout / stderr / timed_out</span>，仲可以指定 cwd 同 timeout。用 <span style="color:#cfeed9;">run_command_as_admin</span> 逐個指令提權（UAC），或者成個 server 都提權行。用 <span style="color:#cfeed9;">install_startup</span> 註冊個登入 Scheduled Task（預設管理員 + HTTP），每次登入自動返嚟 —— 呢個就係 <span style="color:#cfeed9;">全程隔空</span> 玩部機嘅根基。佢用 interactive logon trigger，所以桌面工具keep到 session 權限。</p>
+        <div style="font-size:11.5px;color:var(--accent);margin-top:12px;">run_command · run_command_as_admin · is_admin · install_startup · uninstall_startup · startup_status</div>
+        <a href="Install.dc.html#admin" style="display:inline-block;margin-top:10px;font-size:12px;color:var(--accent);" style-hover="text-decoration:underline;">→ 攞管理員任務 script · get the run-as-admin task</a>
+      </section>
+
+      <!-- 13 CHEAP -->
+      <section id="cheap" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">13 · CHEAP 版 · NO-MCP FALLBACK</div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">The Cheap Version</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">When MCP connections keep failing, you don't need MCP at all. The Cheap Version runs the exact same tool functions in-process from the command line and prints the identical JSON — no client, transport or server. Every parameter is accepted as <span style="color:#cfeed9;">--&lt;param&gt; &lt;value&gt;</span> or one <span style="color:#cfeed9;">--json</span> object.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">當 MCP connection 成日 fail，其實你唔使 MCP。Cheap 版直接喺 command line in-process 行返一模一樣嘅 tool function，print 返一樣嘅 JSON —— 冇 client、冇 transport、冇 server。每個參數用 <span style="color:#cfeed9;">--&lt;param&gt; &lt;value&gt;</span> 或者一個 <span style="color:#cfeed9;">--json</span> object 傳。</p>
+        <div style="margin-top:12px;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:13px 15px;font-size:12px;line-height:1.8;color:#cfeed9;white-space:pre-wrap;">uv run lowlevel-computer-use-cheap screenshot --monitor 1
+uv run lowlevel-computer-use-cheap mouse_click --x 960 --y 540 --clicks 2
+uv run lowlevel-computer-use-cheap press_keys --keys '["ctrl","s"]'</div>
+      </section>
+
+      <!-- 14 MACROS -->
+      <section id="macros" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">14 · 巨集 · MACROS AS SKILLS</div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Save repeated sequences as Skills</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:var(--dim);max-width:800px;">When you run a multi-step UI sequence the user is likely to repeat, capture it as a reusable macro Skill instead of ad-hoc tool calls. Resolve handles at run time, prefer background tools, parameterize the variable parts, and verify with a screenshot.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:var(--dim);max-width:800px;font-family:'Noto Sans HK',sans-serif;">當你行一串好可能會重複嘅多步 UI 操作，唔好留低做零散 tool call，將佢收埋做一個可重用嘅 macro Skill。Handle 喺 run time 先解，優先用背景工具，將會變嘅位參數化，最後用 screenshot 驗證。</p>
+      </section>
+
+      <!-- 15 PLATFORMS -->
+      <section id="platforms" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">15 · 平台 · PLATFORMS</div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#e9fff0;">Cross-platform by design</h2>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;">
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:16px;font-weight:800;color:#dff5e6;">Windows</div><div style="font-size:10.5px;color:var(--accent);letter-spacing:1px;margin-top:3px;">PRIMARY</div><div class="i-en" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.55;">Everything: Win32 bg input, PrintWindow, headless desktops, UAC, AHK, WSL.</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">全部：Win32 背景輸入、PrintWindow、隱形桌面、UAC、AHK、WSL。</div></div>
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:16px;font-weight:800;color:#dff5e6;">Linux</div><div style="font-size:10.5px;color:var(--accent);letter-spacing:1px;margin-top:3px;">NATIVE X11</div><div class="i-en" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.55;">Input, windows, bg targeting, per-window capture; Xvfb for headless.</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">輸入、視窗、背景操控、單窗影相；Xvfb 做 headless。</div></div>
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:16px;font-weight:800;color:#dff5e6;">WSL</div><div style="font-size:10.5px;color:var(--accent);letter-spacing:1px;margin-top:3px;">EPHEMERAL</div><div class="i-en" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.55;">Throwaway Alpine on a Windows host, in seconds.</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">Windows host 上面幾秒開個即棄 Alpine。</div></div>
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:16px;font-weight:800;color:#dff5e6;">macOS</div><div style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;margin-top:3px;">CORE TOOLS</div><div class="i-en" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.55;">Core mouse, keyboard, shell, screenshot, processes run cross-platform.</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:9px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">核心滑鼠、鍵盤、shell、影相、程序跨平台行到。</div></div>
+        </div>
+      </section>
+
+      <!-- 16 SAFETY -->
+      <section id="safety" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:#f2b23a;">⚠ 16 · 安全 · SAFETY</div>
+        <h2 style="margin:8px 0 0;font-size:25px;font-weight:800;color:#f7e6c4;">Real actions. No sandbox.</h2>
+        <p class="i-en" style="margin:12px 0 0;font-size:14px;line-height:1.66;color:#d9c9a4;max-width:820px;">This server performs real, unsandboxed actions with your user's privileges — clicking, typing, killing processes, running shell / elevated commands. It has no auth of its own; it trusts the client that spawns it. Destructive tools: <span style="color:#f2c869;">run_command · run_command_as_admin · kill_process · run_ahk · window_action(close) · wsl_destroy</span>. Run it in a VM.</p>
+        <p class="i-zh" style="margin:12px 0 0;font-size:13.5px;line-height:1.74;color:#d9c9a4;max-width:820px;font-family:'Noto Sans HK',sans-serif;">呢個 server 用你 user 嘅權限做真嘢，冇沙盒 —— 撳掣、打字、殺 process、行 shell / 提權指令。佢自己冇認證，淨係信 spawn 佢個 client。破壞性工具：<span style="color:#f2c869;">run_command · run_command_as_admin · kill_process · run_ahk · window_action(close) · wsl_destroy</span>。麻煩開 VM 嚟行。</p>
+      </section>
+
+      <!-- 17 FAQ -->
+      <section id="faq" style="scroll-margin-top:66px;margin-top:38px;border-top:1px solid var(--edge);padding-top:30px;">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--accent);">17 · FAQ</div>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px;">
+          <div>
+            <div class="i-en" style="font-size:14.5px;font-weight:700;color:#dff5e6;">Can it really run while I use my computer?</div>
+            <div class="i-zh" style="font-size:14.5px;font-weight:700;color:#dff5e6;font-family:'Noto Sans HK',sans-serif;">真係一路用電腦一路畀佢行到？</div>
+            <div class="i-en" style="font-size:13px;color:var(--dim);margin-top:5px;line-height:1.6;">Yes — background targeting delivers input without focus, and a headless desktop runs apps off-screen. Your foreground stays yours.</div>
+            <div class="i-zh" style="font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.65;font-family:'Noto Sans HK',sans-serif;">得 —— 背景操控唔搶 focus 咁送輸入，隱形桌面又喺離螢幕度行 app。你嘅前景畫面照舊係你嘅。</div>
+          </div>
+          <div>
+            <div class="i-en" style="font-size:14.5px;font-weight:700;color:#dff5e6;">MCP keeps disconnecting. Now what?</div>
+            <div class="i-zh" style="font-size:14.5px;font-weight:700;color:#dff5e6;font-family:'Noto Sans HK',sans-serif;">MCP 成日甩線點算？</div>
+            <div class="i-en" style="font-size:13px;color:var(--dim);margin-top:5px;line-height:1.6;">Use the Cheap Version — same tools, same JSON, straight from the CLI, no server involved.</div>
+            <div class="i-zh" style="font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.65;font-family:'Noto Sans HK',sans-serif;">用 Cheap 版 —— 一樣嘅 tool、一樣嘅 JSON，直接 CLI 行，唔關 server 事。</div>
+          </div>
+          <div>
+            <div class="i-en" style="font-size:14.5px;font-weight:700;color:#dff5e6;">Is it safe to enable YOLO mode?</div>
+            <div class="i-zh" style="font-size:14.5px;font-weight:700;color:#dff5e6;font-family:'Noto Sans HK',sans-serif;">開 YOLO 模式安唔安全？</div>
+            <div class="i-en" style="font-size:13px;color:var(--dim);margin-top:5px;line-height:1.6;">Only in a VM you trust. YOLO auto-runs every tool, including destructive ones.</div>
+            <div class="i-zh" style="font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.65;font-family:'Noto Sans HK',sans-serif;">淨係喺你信得過嘅 VM 度先好開。YOLO 會自動行晒所有 tool，連破壞性嗰啲都係。</div>
+          </div>
+        </div>
+      </section>
+
+      <div style="margin-top:40px;border-top:1px solid var(--edge);padding-top:20px;display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="Install.dc.html" style="font-size:12.5px;background:var(--accent);color:#06120a;font-weight:700;border-radius:8px;padding:10px 16px;">安裝 INSTALL →</a>
+        <a href="Docs.dc.html" style="font-size:12.5px;border:1px solid var(--edge);color:#cfeed9;border-radius:8px;padding:10px 16px;" style-hover="border-color:var(--accent);color:var(--accent);">睇參數 DOCS →</a>
+        <a href="Terminal.dc.html" style="font-size:12.5px;border:1px solid var(--edge);color:#cfeed9;border-radius:8px;padding:10px 16px;" style-hover="border-color:var(--accent);color:var(--accent);">試玩 TERMINAL →</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){ super(props); this.lang = 'en'; }
+  componentDidMount(){ let l='en'; try { l=localStorage.getItem('llcu-lang')||'en'; } catch(e){} this.setLang(l); }
+  setLang(l){ this.lang=l; if (this.rootEl) this.rootEl.dataset.lang=l; try { localStorage.setItem('llcu-lang',l); } catch(e){} }
+  applyLang(){ if (this.rootEl) this.rootEl.dataset.lang=this.lang; }
+  renderVals(){
+    return {
+      setRoot:(el)=>{ this.rootEl=el; this.applyLang(); },
+      setEN:()=>this.setLang('en'), setZH:()=>this.setLang('zh'), setBoth:()=>this.setLang('both'),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#0a0f0b;font-family:'JetBrains Mono','Noto Sans HK',monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(53,224,112,0.28)}
+  @keyframes blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  [data-lang="en"] .i-zh{display:none !important}
+  [data-lang="zh"] .i-en{display:none !important}
+  [data-lang="en"] .langbtn-en,[data-lang="zh"] .langbtn-zh,[data-lang="both"] .langbtn-both{background:#35e070 !important;color:#06120a !important;border-color:#35e070 !important}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" data-lang="en" style="position:relative;background:#0a0f0b;color:#5f9d76;font-family:'JetBrains Mono','Noto Sans HK',monospace;overflow:hidden;--accent:#35e070;--edge:#16301e;--dim:#5f9d76;--dim2:#3f6b4e;--glow:0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);">
+
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.016) 1px,transparent 1px);background-size:46px 46px;"></div>
+
+  <!-- NAV -->
+  <div style="position:sticky;top:0;z-index:30;background:rgba(9,14,10,0.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);">
+    <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:13px 34px;gap:14px;flex-wrap:wrap;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;flex:none;">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:var(--glow);"></span>
+        <span style="font-size:13.5px;font-weight:600;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:17px;font-size:11.5px;letter-spacing:0.5px;color:var(--dim2);">
+        <a href="Home.dc.html" style-hover="color:var(--accent);">首頁 HOME</a>
+        <a href="Wiki.dc.html" style-hover="color:var(--accent);">百科 WIKI</a>
+        <a href="Docs.dc.html" style-hover="color:var(--accent);">文檔 DOCS</a>
+        <a href="Install.dc.html" style="color:var(--accent);">安裝 INSTALL</a>
+        <a href="Terminal.dc.html" style-hover="color:var(--accent);">模擬器 TERM</a>
+        <a href="Videos.dc.html" style-hover="color:var(--accent);">影片 VIDEOS</a>
+        <div style="display:flex;align-items:center;gap:0;border:1px solid var(--edge);border-radius:7px;overflow:hidden;margin-left:2px;">
+          <button class="langbtn-en" onClick="{{ setEN }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">EN</button>
+          <button class="langbtn-zh" onClick="{{ setZH }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">粵</button>
+          <button class="langbtn-both" onClick="{{ setBoth }}" style="border:0;background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">雙</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section style="position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:52px 34px 20px;">
+    <div style="font-size:12px;letter-spacing:2.5px;color:var(--accent);">◢ 安裝 · INSTALL</div>
+    <h1 class="i-en" style="margin:12px 0 0;font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-1px;color:#e9fff0;">Up and running in a minute.</h1>
+    <h1 class="i-zh" style="margin:12px 0 0;font-size:42px;line-height:1.12;font-weight:900;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">一分鐘上手，一 take 過。</h1>
+    <p class="i-en" style="margin:16px 0 0;font-size:16px;line-height:1.6;color:var(--dim);max-width:760px;">Nothing to install by hand. Every snippet below is <span style="color:#cfeed9;">one shot</span> and <span style="color:#cfeed9;">touchless</span> — it auto-installs <span style="color:var(--accent);">git</span> and <span style="color:var(--accent);">uv</span> if they're missing, clones into <span style="color:#cfeed9;">~/GitHub</span>, syncs, and registers your client. Just hit the copy button.</p>
+    <p class="i-zh" style="margin:16px 0 0;font-size:15.5px;line-height:1.7;color:var(--dim);max-width:760px;font-family:'Noto Sans HK',sans-serif;">冇嘢要你手動裝。下面每段都係 <span style="color:#cfeed9;">一 take 過</span>、<span style="color:#cfeed9;">唔使郁手指</span> —— <span style="color:var(--accent);">git</span> 同 <span style="color:var(--accent);">uv</span> 冇裝都會自動幫你裝，clone 落 <span style="color:#cfeed9;">~/GitHub</span>，sync 埋，仲會幫你接駁個 client。撳個 COPY 掣就得㗎喇。</p>
+    <div style="margin-top:16px;display:inline-flex;align-items:center;gap:9px;font-size:12px;color:#d9c9a4;background:color-mix(in srgb,#f2b23a 8%,transparent);border:1px solid color-mix(in srgb,#f2b23a 26%,transparent);border-radius:9px;padding:9px 13px;">⚠ <span class="i-en">Real, unsandboxed actions — please run it inside a VM.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">真實冇沙盒操作 —— 麻煩開部 VM 嚟走。</span> <a href="#vm" style="color:var(--accent);">→ VM</a></div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section style="position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:22px 34px;">
+    <div style="font-size:12px;letter-spacing:2px;color:var(--accent);margin-bottom:16px;">◢ 揀你個 CLIENT · PICK YOUR CLIENT</div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <!-- Claude Code -->
+      <div style="background:#0b120d;border:1px solid var(--edge);border-radius:14px;padding:22px 24px;">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font-size:19px;font-weight:800;color:#dff5e6;">Claude Code</span><span style="font-size:11px;color:var(--accent);letter-spacing:1px;border:1px solid var(--edge);border-radius:999px;padding:3px 9px;">ONE SHOT · 一鍵搞掂</span></div>
+        <div class="i-en" style="font-size:13px;color:var(--dim);margin-top:8px;line-height:1.5;">Installs uv + git, clones, syncs, then registers with Claude Code at user scope. Paste into Windows PowerShell.</div>
+        <div class="i-zh" style="font-size:13px;color:var(--dim);margin-top:8px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">自動裝 uv 同 git、clone、sync，跟住幫你喺 user scope 註冊落 Claude Code。貼落 Windows PowerShell 就得。</div>
+        <div style="display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <div id="cc_os" style="flex:1;min-width:380px;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.9;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">irm https://astral.sh/uv/install.ps1 | iex; if(!(gcm git -ea 0)){ winget install -e --id Git.Git --silent --accept-source-agreements --accept-package-agreements }; $d="$HOME\GitHub\lowlevel-computer-use-mcp"; git clone https://github.com/codingmachineedge/lowlevel-computer-use-mcp $d; cd $d; uv sync; claude mcp add lowlevel-computer-use --scope user -- uv run --directory $d lowlevel-computer-use-mcp</div>
+          <button data-copy-el="cc_os" data-label="COPY · 複製" onClick="{{ copyEl }}" style="flex:none;min-width:130px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:10px;color:var(--accent);font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY · 複製</button>
+        </div>
+      </div>
+
+      <!-- Codex -->
+      <div style="background:#0b120d;border:1px solid var(--edge);border-radius:14px;padding:22px 24px;">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font-size:19px;font-weight:800;color:#dff5e6;">Codex</span><span style="font-size:11px;color:var(--accent);letter-spacing:1px;border:1px solid var(--edge);border-radius:999px;padding:3px 9px;">ONE SHOT · 一鍵搞掂</span></div>
+        <div class="i-en" style="font-size:13px;color:var(--dim);margin-top:8px;line-height:1.5;">Same install, then appends the MCP block to <span style="color:#cfeed9;">~/.codex/config.toml</span>.</div>
+        <div class="i-zh" style="font-size:13px;color:var(--dim);margin-top:8px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">一樣咁裝，跟住自動加段 MCP 設定落 <span style="color:#cfeed9;">~/.codex/config.toml</span>。</div>
+        <div style="display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <div id="codex_os" style="flex:1;min-width:380px;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.75;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">irm https://astral.sh/uv/install.ps1 | iex
+if(!(gcm git -ea 0)){ winget install -e --id Git.Git --silent --accept-source-agreements --accept-package-agreements }
+$d="$HOME\GitHub\lowlevel-computer-use-mcp"
+git clone https://github.com/codingmachineedge/lowlevel-computer-use-mcp $d
+cd $d; uv sync
+ni "$HOME\.codex" -ItemType Directory -Force | Out-Null
+@"
+
+[mcp_servers.lowlevel-computer-use]
+command = "uv"
+args = ["run", "--directory", "$d", "lowlevel-computer-use-mcp"]
+startup_timeout_sec = 60
+"@ | Add-Content "$HOME\.codex\config.toml"</div>
+          <button data-copy-el="codex_os" data-label="COPY · 複製" onClick="{{ copyEl }}" style="flex:none;min-width:130px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:10px;color:var(--accent);font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY · 複製</button>
+        </div>
+      </div>
+
+      <!-- OpenCode -->
+      <div style="background:#0b120d;border:1px solid var(--edge);border-radius:14px;padding:22px 24px;">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font-size:19px;font-weight:800;color:#dff5e6;">OpenCode</span><span style="font-size:11px;color:var(--accent);letter-spacing:1px;border:1px solid var(--edge);border-radius:999px;padding:3px 9px;">INSTALL + CONFIG</span></div>
+        <div class="i-en" style="font-size:13px;color:var(--dim);margin-top:8px;line-height:1.5;">Run the install one-shot, then merge this into your <span style="color:#cfeed9;">opencode.json</span> (fix the path).</div>
+        <div class="i-zh" style="font-size:13px;color:var(--dim);margin-top:8px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">行完個 install 一鍵，再將呢段 merge 入你嘅 <span style="color:#cfeed9;">opencode.json</span>（改返個 path）。</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+          <div>
+            <div style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;margin-bottom:6px;">01 · INSTALL</div>
+            <div style="display:flex;align-items:stretch;gap:8px;">
+              <div id="oc_install" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.85;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">irm https://astral.sh/uv/install.ps1 | iex; if(!(gcm git -ea 0)){ winget install -e --id Git.Git --silent --accept-source-agreements --accept-package-agreements }; $d="$HOME\GitHub\lowlevel-computer-use-mcp"; git clone https://github.com/codingmachineedge/lowlevel-computer-use-mcp $d; cd $d; uv sync</div>
+              <button data-copy-el="oc_install" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:74px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:10px;color:var(--accent);font-family:inherit;font-size:11px;letter-spacing:1px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;margin-bottom:6px;">02 · opencode.json</div>
+            <div style="display:flex;align-items:stretch;gap:8px;">
+              <div id="oc_json" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.7;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "lowlevel-computer-use": {
+      "type": "local",
+      "command": ["uv", "run", "--directory", "C:\\Users\\you\\GitHub\\lowlevel-computer-use-mcp", "lowlevel-computer-use-mcp"],
+      "enabled": true
+    }
+  }
+}</div>
+              <button data-copy-el="oc_json" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:74px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:10px;color:var(--accent);font-family:inherit;font-size:11px;letter-spacing:1px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VM -->
+  <section id="vm" style="position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:30px 34px;scroll-margin-top:70px;">
+    <div style="background:radial-gradient(120% 150% at 12% 0%, color-mix(in srgb, var(--accent) 10%, #0b120d) 0%, #0a0f0b 62%);border:1px solid color-mix(in srgb, var(--accent) 30%, var(--edge));border-radius:16px;padding:30px 32px;">
+      <div style="font-size:12px;letter-spacing:2px;color:var(--accent);">◢ 梗係開 VM · RUN IT IN A VM</div>
+      <h2 class="i-en" style="margin:12px 0 0;font-size:32px;font-weight:800;color:#e9fff0;letter-spacing:-0.5px;">Do it inside VirtualBox or VMware.</h2>
+      <h2 class="i-zh" style="margin:12px 0 0;font-size:30px;font-weight:900;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">梗係喺 VirtualBox 或者 VMware 入面行。</h2>
+      <p class="i-en" style="margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--dim);max-width:820px;">This server clicks, types, kills processes and runs elevated commands <span style="color:#cfeed9;">for real, with no sandbox</span>. Spin up a throwaway Windows VM in <span style="color:#cfeed9;">VirtualBox</span> or <span style="color:#cfeed9;">VMware</span>, snapshot it, and let the agent go wild in there instead of on your daily driver.</p>
+      <p class="i-zh" style="margin:14px 0 0;font-size:14px;line-height:1.68;color:var(--dim);max-width:820px;font-family:'Noto Sans HK',sans-serif;">呢個 server 會真係撳掣、打字、殺 process、行提權指令，<span style="color:#cfeed9;">冇沙盒㗎</span>。開部用完即棄嘅 Windows VM（<span style="color:#cfeed9;">VirtualBox</span> 或 <span style="color:#cfeed9;">VMware</span>），影定 snapshot，等隻 agent 喺入面癲，唔好搞你部日常機。</p>
+
+      <div style="margin-top:20px;font-size:11.5px;color:var(--dim2);letter-spacing:1px;"><span class="i-en">◢ VIRTUALBOX ONE-SHOT — ADMIN POWERSHELL, ONE PASTE, FULLY TOUCHLESS</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">◢ VIRTUALBOX 一鍵 —— 管理員 POWERSHELL，貼一次，全自動</span></div>
+      <div style="display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <div id="vm_os" style="flex:1;min-width:420px;background:#060b07;border:1px solid var(--edge);border-radius:10px;padding:16px 18px;font-size:12px;line-height:1.7;color:#cfeed9;white-space:pre-wrap;word-break:break-word;"># lowlevel-computer-use-mcp — VirtualBox / VMware one-shot (Windows)
+# Touchless: winget + git + uv + AutoHotkey, clone, sync, register.
+# Idempotent — safe to re-run. Run in an ADMIN PowerShell in your VM.
+$ErrorActionPreference = 'Stop'
+$Base = Join-Path $HOME 'GitHub'
+$Dir  = Join-Path $Base 'lowlevel-computer-use-mcp'
+$Repo = 'https://github.com/codingmachineedge/lowlevel-computer-use-mcp'
+
+# 0) make sure our folders exist
+New-Item -ItemType Directory -Force -Path $Base | Out-Null
+
+# 1) winget (App Installer) — bootstrap if missing
+if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+  Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue
+}
+
+# 2) git  3) uv (uv also manages Python)  4) AutoHotkey v2
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { winget install -e --id Git.Git --silent --accept-source-agreements --accept-package-agreements }
+if (-not (Get-Command uv  -ErrorAction SilentlyContinue)) { irm https://astral.sh/uv/install.ps1 | iex }
+if (-not (Test-Path "$env:ProgramFiles\AutoHotkey")) { winget install -e --id AutoHotkey.AutoHotkey --silent --accept-source-agreements --accept-package-agreements }
+
+# 5) refresh PATH for this session
+$env:Path = "$HOME\.local\bin;$env:ProgramFiles\Git\cmd;$env:Path"
+
+# 6) clone or update into the GitHub folder
+if (Test-Path (Join-Path $Dir '.git')) { git -C $Dir pull --ff-only } else { git clone $Repo $Dir }
+
+# 7) install every Python dependency — touchless
+Set-Location $Dir
+uv sync
+
+# 8) register with Claude Code + Codex (best effort)
+if (Get-Command claude -ErrorAction SilentlyContinue) { claude mcp add lowlevel-computer-use --scope user -- uv run --directory $Dir lowlevel-computer-use-mcp }
+New-Item -ItemType Directory -Force -Path (Join-Path $HOME '.codex') | Out-Null
+$toml = Join-Path $HOME '.codex\config.toml'
+if (-not (Select-String -Path $toml -Pattern 'lowlevel-computer-use' -ErrorAction SilentlyContinue)) {
+@"
+
+[mcp_servers.lowlevel-computer-use]
+command = "uv"
+args = ["run", "--directory", "$Dir", "lowlevel-computer-use-mcp"]
+startup_timeout_sec = 60
+"@ | Add-Content $toml
+}
+
+Write-Host '>> done — restart Claude Code / Codex to spawn the server.' -ForegroundColor Green</div>
+        <button data-copy-el="vm_os" data-label="COPY · 複製" onClick="{{ copyEl }}" style="flex:none;min-width:140px;align-self:stretch;border:1px solid var(--accent);background:#0d150f;border-radius:10px;color:var(--accent);font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY · 複製</button>
+      </div>
+      <div class="i-en" style="margin-top:10px;font-size:12px;color:var(--dim2);">Creates ~/GitHub if missing · installs winget, git, uv, AutoHotkey if missing · clones · uv sync · registers. Re-run any time.</div>
+      <div class="i-zh" style="margin-top:10px;font-size:12.5px;color:var(--dim2);font-family:'Noto Sans HK',sans-serif;">冇 ~/GitHub 就開 · winget、git、uv、AutoHotkey 冇就裝 · clone · uv sync · 註冊。想再行幾多次都得。</div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="admin" style="position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:14px 34px 22px;scroll-margin-top:70px;">
+    <div style="font-size:12px;letter-spacing:2px;color:var(--accent);margin-bottom:6px;">◢ 管理員任務 · RUN-AS-ADMIN TASK</div>
+    <h2 class="i-en" style="margin:6px 0 0;font-size:28px;font-weight:800;color:#e9fff0;letter-spacing:-0.5px;">Boot it elevated, every login.</h2>
+    <h2 class="i-zh" style="margin:6px 0 0;font-size:26px;font-weight:900;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">開機就自動用管理員身份行。</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;">
+      <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:12.5px;color:var(--accent);letter-spacing:1px;margin-bottom:10px;">01 · 內建 · BUILT-IN</div>
+        <div class="i-en" style="font-size:13px;color:var(--dim);line-height:1.55;margin-bottom:12px;">One command registers a logon Scheduled Task — <span style="color:#cfeed9;">admin (RunLevel Highest)</span> + HTTP by default.</div>
+        <div class="i-zh" style="font-size:13px;color:var(--dim);line-height:1.62;margin-bottom:12px;font-family:'Noto Sans HK',sans-serif;">一句就註冊個登入 Scheduled Task，<span style="color:#cfeed9;">預設管理員（RunLevel Highest）</span>加 HTTP。</div>
+        <div style="display:flex;align-items:stretch;gap:8px;">
+          <div id="admin_startup" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;font-size:12px;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">uv run --directory $HOME\GitHub\lowlevel-computer-use-mcp lowlevel-computer-use-mcp-installer</div>
+          <button data-copy-el="admin_startup" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:70px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:9px;color:var(--accent);font-family:inherit;font-size:11px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+        </div>
+      </div>
+      <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:12.5px;color:var(--accent);letter-spacing:1px;margin-bottom:10px;">02 · 手動 · RAW TASK</div>
+        <div class="i-en" style="font-size:13px;color:var(--dim);line-height:1.55;margin-bottom:12px;">Or register it yourself with RunLevel Highest at logon.</div>
+        <div class="i-zh" style="font-size:13px;color:var(--dim);line-height:1.62;margin-bottom:12px;font-family:'Noto Sans HK',sans-serif;">或者自己嚟，登入時用 RunLevel Highest 行。</div>
+        <div style="display:flex;align-items:stretch;gap:8px;">
+          <div id="admin_task" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;font-size:11.5px;line-height:1.7;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">$d = "$HOME\GitHub\lowlevel-computer-use-mcp"
+$arg = 'run --directory "' + $d + '" lowlevel-computer-use-mcp-installer'
+$act = New-ScheduledTaskAction -Execute 'uv' -Argument $arg
+$trg = New-ScheduledTaskTrigger -AtLogOn
+$prn = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Highest
+Register-ScheduledTask -TaskName 'lowlevel-computer-use-boot' -Action $act -Trigger $trg -Principal $prn -Force</div>
+          <button data-copy-el="admin_task" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:70px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:9px;color:var(--accent);font-family:inherit;font-size:11px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--dim2);"><span class="i-en">Per-command elevation instead? The </span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">想逐個指令先提權？用個 </span><span style="color:#cfeed9;">run_command_as_admin</span><span class="i-en"> tool triggers a UAC prompt unless already elevated.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;"> tool，未提權就會彈 UAC。</span></div>
+  </section>
+
+  <!-- REMOTE / CRUISE -->
+  <section id="remote" style="position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:14px 34px 40px;scroll-margin-top:70px;">
+    <div style="background:#080c09;border:1px solid var(--edge);border-radius:16px;padding:30px 32px;">
+      <div style="font-size:12px;letter-spacing:2px;color:var(--accent);">◢ 太懶 · TOO LAZY (郵輪都用得)</div>
+      <h2 class="i-en" style="margin:12px 0 0;font-size:30px;font-weight:800;color:#e9fff0;letter-spacing:-0.5px;">Drive it fully remotely — even from a cruise ship.</h2>
+      <h2 class="i-zh" style="margin:12px 0 0;font-size:27px;font-weight:900;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">全程隔空搞掂 —— 喺郵輪上面都得。</h2>
+      <p class="i-en" style="margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--dim);max-width:840px;">Too lazy to walk to the machine to approve MCP or restart Claude Code? Wire it up as a <span style="color:#cfeed9;">boot service</span> and turn off the permission prompts. It comes back on every login and every tool runs without asking — so you can drive the box, and even <span style="color:#cfeed9;">install this MCP remotely</span>, from your phone in the middle of the ocean.</p>
+      <p class="i-zh" style="margin:14px 0 0;font-size:14px;line-height:1.68;color:var(--dim);max-width:840px;font-family:'Noto Sans HK',sans-serif;">懶到唔想行去部機 approve MCP 或者 restart Claude Code？整做個 <span style="color:#cfeed9;">開機 service</span>，再閂咗啲權限提示。每次登入自動返嚟，所有 tool 唔問你就照行 —— 咁你就可以隔空玩部機，甚至 <span style="color:#cfeed9;">遠端裝呢個 MCP</span>，喺大海中間用電話都搞得掂。</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;">
+        <div>
+          <div style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;margin-bottom:6px;">YOLO · CLAUDE CODE (~/.claude/settings.json)</div>
+          <div style="display:flex;align-items:stretch;gap:8px;">
+            <div id="yolo_cc" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;font-size:12px;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">{ "permissions": { "allow": ["mcp__lowlevel-computer-use__*"] } }</div>
+            <button data-copy-el="yolo_cc" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:70px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:9px;color:var(--accent);font-family:inherit;font-size:11px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;margin-bottom:6px;">YOLO · CODEX (~/.codex/config.toml)</div>
+          <div style="display:flex;align-items:stretch;gap:8px;">
+            <div id="yolo_codex" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;font-size:12px;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">approval_policy = "never"</div>
+            <button data-copy-el="yolo_codex" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:70px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:9px;color:var(--accent);font-family:inherit;font-size:11px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;margin-bottom:6px;">REMOTE · POINT A CLIENT AT THE BOOT SERVER</div>
+          <div style="display:flex;align-items:stretch;gap:8px;">
+            <div id="remote_http" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;font-size:12px;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">claude mcp add --transport http lowlevel-computer-use-boot http://127.0.0.1:8765/mcp</div>
+            <button data-copy-el="remote_http" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:70px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:9px;color:var(--accent);font-family:inherit;font-size:11px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;margin-bottom:6px;">MCP 死咗都用得 · RUN THE SERVER DIRECTLY</div>
+          <div style="display:flex;align-items:stretch;gap:8px;">
+            <div id="cheap_remote" style="flex:1;min-width:0;background:#060b07;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;font-size:12px;color:#cfeed9;white-space:pre-wrap;word-break:break-word;">uv run --directory $HOME\GitHub\lowlevel-computer-use-mcp lowlevel-computer-use-mcp</div>
+            <button data-copy-el="cheap_remote" data-label="COPY" onClick="{{ copyEl }}" style="flex:none;min-width:70px;align-self:stretch;border:1px solid var(--edge);background:#0d150f;border-radius:9px;color:var(--accent);font-family:inherit;font-size:11px;cursor:pointer;transition:all .12s;" style-hover="background:var(--accent);color:#06120a;">COPY</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;color:#f2b23a;background:color-mix(in srgb,#f2b23a 8%,transparent);border:1px solid color-mix(in srgb,#f2b23a 26%,transparent);border-radius:9px;padding:11px 14px;">⚠ <span><span class="i-en">YOLO means every tool runs without asking — including destructive ones (kill_process, run_command, run_command_as_admin, wsl_destroy). Only enable it in a VM you trust.</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">YOLO 即係所有 tool 唔問你就照行 —— 連殺 process、行指令、提權、拆 distro 都係。淨係喺你信得過嘅 VM 度開。</span></span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section style="position:relative;z-index:4;border-top:1px solid var(--edge);background:#070b08;">
+    <div style="max-width:1180px;margin:0 auto;padding:24px 34px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--dim2);">
+      <a href="Home.dc.html" style="color:var(--dim);" style-hover="color:var(--accent);">← 首頁 HOME</a>
+      <span style="color:#f2b23a;">⚠ <span class="i-en">Real, unsandboxed actions — use a VM</span><span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">真實冇沙盒操作 —— 用 VM</span></span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.lang = 'en';
+    this._t = {};
+  }
+  componentDidMount(){
+    let l = 'en';
+    try { l = localStorage.getItem('llcu-lang') || 'en'; } catch(e) {}
+    this.setLang(l);
+  }
+  setLang(l){
+    this.lang = l;
+    if (this.rootEl) this.rootEl.dataset.lang = l;
+    try { localStorage.setItem('llcu-lang', l); } catch(e) {}
+  }
+  applyLang(){ if (this.rootEl) this.rootEl.dataset.lang = this.lang; }
+  doCopy(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => this._fallbackCopy(txt));
+    } else this._fallbackCopy(txt);
+  }
+  _fallbackCopy(txt){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  flash(btn){
+    const lab = btn.getAttribute('data-label') || 'COPY';
+    btn.textContent = 'COPIED \u2713';
+    btn.style.background = '#35e070'; btn.style.color = '#06120a';
+    const k = btn.dataset.copyEl || lab;
+    clearTimeout(this._t[k]);
+    this._t[k] = setTimeout(() => { btn.textContent = lab; btn.style.background = ''; btn.style.color = ''; }, 1500);
+  }
+  copyEl(e){
+    const btn = e.currentTarget;
+    const el = document.getElementById(btn.dataset.copyEl);
+    const txt = el ? el.innerText : '';
+    this.doCopy(txt);
+    this.flash(btn);
+  }
+  renderVals(){
+    return {
+      setRoot: (el) => { this.rootEl = el; this.applyLang(); },
+      setEN: () => this.setLang('en'),
+      setZH: () => this.setLang('zh'),
+      setBoth: () => this.setLang('both'),
+      copyEl: (e) => this.copyEl(e),
+    };
+  }
+}
+</script>
+</body>
+</html>

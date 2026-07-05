@@ -1,0 +1,6 @@
+# Keep web assets as LF in the repo so GitHub Pages serves them consistently.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.mp4 binary

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#0a0f0b;font-family:'JetBrains Mono','Noto Sans HK',monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(53,224,112,0.28)}
+  @keyframes blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  @keyframes ringpulse{0%,100%{opacity:0.4}50%{opacity:1}}
+  [data-lang="en"] .i-zh{display:none !important}
+  [data-lang="zh"] .i-en{display:none !important}
+  [data-lang="en"] .langbtn-en,[data-lang="zh"] .langbtn-zh,[data-lang="both"] .langbtn-both{background:#35e070 !important;color:#06120a !important;border-color:#35e070 !important}
+  .vcard:hover{border-color:#35e070 !important}
+  .vcard:hover .play{background:#35e070 !important;color:#06120a !important}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" data-lang="en" style="position:relative;background:#0a0f0b;color:#5f9d76;font-family:'JetBrains Mono','Noto Sans HK',monospace;min-height:100vh;--accent:#35e070;--edge:#16301e;--dim:#5f9d76;--dim2:#3f6b4e;--glow:0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);">
+
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.016) 1px,transparent 1px);background-size:46px 46px;"></div>
+
+  <!-- NAV -->
+  <div style="position:sticky;top:0;z-index:30;background:rgba(9,14,10,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;gap:14px;flex-wrap:wrap;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;flex:none;">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:var(--glow);"></span>
+        <span style="font-size:13.5px;font-weight:600;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:17px;font-size:11.5px;letter-spacing:0.5px;color:var(--dim2);">
+        <a href="Home.dc.html" style-hover="color:var(--accent);">首頁 HOME</a>
+        <a href="Wiki.dc.html" style-hover="color:var(--accent);">百科 WIKI</a>
+        <a href="Docs.dc.html" style-hover="color:var(--accent);">文檔 DOCS</a>
+        <a href="Install.dc.html" style-hover="color:var(--accent);">安裝 INSTALL</a>
+        <a href="Terminal.dc.html" style-hover="color:var(--accent);">模擬器 TERM</a>
+        <a href="Videos.dc.html" style="color:var(--accent);">影片 VIDEOS</a>
+        <div style="display:flex;align-items:center;gap:0;border:1px solid var(--edge);border-radius:7px;overflow:hidden;margin-left:2px;">
+          <button class="langbtn-en" onClick="{{ setEN }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">EN</button>
+          <button class="langbtn-zh" onClick="{{ setZH }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">粵</button>
+          <button class="langbtn-both" onClick="{{ setBoth }}" style="border:0;background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">雙</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section style="position:relative;z-index:4;max-width:1200px;margin:0 auto;padding:48px 30px 8px;">
+    <div style="font-size:12px;letter-spacing:2.5px;color:var(--accent);">◢ 影片 · ANIMATED EXPLAINERS</div>
+    <h1 class="i-en" style="margin:10px 0 0;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-1px;color:#e9fff0;">See the killer features move.</h1>
+    <h1 class="i-zh" style="margin:10px 0 0;font-size:36px;line-height:1.12;font-weight:900;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">殺手級功能，睇住就明。</h1>
+    <p class="i-en" style="margin:12px 0 0;font-size:14.5px;line-height:1.6;color:var(--dim);max-width:720px;">Short, looping motion explainers — bilingual captions baked in. Open one fullscreen; scrub or hit space to play — each one loops in your browser.</p>
+    <p class="i-zh" style="margin:12px 0 0;font-size:14px;line-height:1.68;color:var(--dim);max-width:720px;font-family:'Noto Sans HK',sans-serif;">短片、loop 住播 —— 中英字幕已經整埋落去。撳入去全螢幕，拖時間軸或者撳 space 就播到，會喺你個瀏覽器 loop 住播。</p>
+  </section>
+
+  <!-- VIDEO GRID -->
+  <section style="position:relative;z-index:4;max-width:1200px;margin:0 auto;padding:22px 30px 20px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+
+      <!-- BG TARGETING -->
+      <a href="BackgroundTargeting.dc.html" class="vcard" style="display:block;background:#0b120d;border:1px solid var(--edge);border-radius:14px;overflow:hidden;transition:border-color .14s;">
+        <div style="position:relative;aspect-ratio:16/9;background:#0a0f0b;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:26px 26px;overflow:hidden;">
+          <div style="position:absolute;left:6%;top:20%;width:44%;height:46%;background:#060b07;border:1px solid var(--edge);border-radius:7px;"><div style="height:11px;border-bottom:1px solid var(--edge);background:#0a110c;"></div><div style="padding:9px 10px;font-size:9px;color:#e6ffee;font-family:'JetBrains Mono',monospace;">typed without focus<span style="display:inline-block;width:5px;height:9px;background:var(--accent);margin-left:2px;vertical-align:-1px;animation:blink 1.1s step-end infinite;"></span></div></div>
+          <div style="position:absolute;right:6%;top:12%;width:46%;height:56%;background:#060b07;border:1px solid var(--accent);border-radius:7px;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent);animation:ringpulse 2.4s ease-in-out infinite;"><div style="height:11px;border-bottom:1px solid var(--edge);background:#0a110c;"></div><div style="height:calc(100% - 11px);background:linear-gradient(180deg,#0e2740,#14322a);"></div></div>
+          <div style="position:absolute;left:6%;right:6%;bottom:7%;height:16%;background:#060b07;border:1px solid var(--edge);border-radius:6px;"></div>
+          <div class="play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(9,14,10,0.7);border:1px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:17px;transition:all .14s;">▶</div>
+          <div style="position:absolute;right:10px;bottom:10px;font-size:10px;letter-spacing:1px;color:var(--dim2);background:rgba(9,14,10,0.8);border:1px solid var(--edge);border-radius:5px;padding:3px 7px;">0:25 · 粵/EN</div>
+        </div>
+        <div style="padding:16px 18px;">
+          <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:11px;color:var(--dim2);">01</span><span style="font-size:17px;font-weight:800;color:#dff5e6;">Background targeting</span><span style="font-size:13px;color:var(--accent);font-family:'Noto Sans HK',sans-serif;">背景操控</span></div>
+          <div class="i-en" style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55;">Type &amp; click into a window without focusing it — so you keep playing while the agent works.</div>
+          <div class="i-zh" style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">打字撳掣都唔搶 focus —— 你照玩，agent 照做。</div>
+          <div class="play" style="display:inline-block;margin-top:12px;font-size:12px;color:var(--accent);border:1px solid var(--edge);border-radius:7px;padding:7px 13px;transition:all .14s;">▶ 全螢幕睇 · WATCH</div>
+        </div>
+      </a>
+
+      <!-- HEADLESS -->
+      <a href="HeadlessDesktop.dc.html" class="vcard" style="display:block;background:#0b120d;border:1px solid var(--edge);border-radius:14px;overflow:hidden;transition:border-color .14s;">
+        <div style="position:relative;aspect-ratio:16/9;background:#0a0f0b;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:26px 26px;overflow:hidden;">
+          <div style="position:absolute;left:7%;top:16%;width:48%;height:60%;background:#05080a;border:2px solid var(--edge);border-radius:9px;overflow:hidden;"><div style="position:absolute;inset:0;background:radial-gradient(120% 130% at 30% 20%,#123a2a,#0a1712 55%,#070d0a);"></div><div style="position:absolute;left:0;right:0;bottom:0;height:14%;background:rgba(6,12,9,0.85);border-top:1px solid var(--edge);"></div><div style="position:absolute;left:0;right:0;top:38%;text-align:center;color:rgba(255,255,255,0.16);font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace;">idle</div></div>
+          <div style="position:absolute;left:59%;top:50%;transform:translateY(-50%);height:52%;width:0;border-left:2px dashed var(--edge);"></div>
+          <div style="position:absolute;right:6%;top:22%;width:30%;height:44%;border:2px dashed var(--edge);border-radius:8px;background:#060b07;animation:ringpulse 2.8s ease-in-out infinite;"><div style="height:10px;border-bottom:1px solid var(--edge);background:#0a110c;"></div><div style="padding:7px 8px;font-size:8px;color:#e6ffee;font-family:'JetBrains Mono',monospace;">running invisibly</div></div>
+          <div class="play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(9,14,10,0.7);border:1px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:17px;transition:all .14s;">▶</div>
+          <div style="position:absolute;right:10px;bottom:10px;font-size:10px;letter-spacing:1px;color:var(--dim2);background:rgba(9,14,10,0.8);border:1px solid var(--edge);border-radius:5px;padding:3px 7px;">0:25 · 粵/EN</div>
+        </div>
+        <div style="padding:16px 18px;">
+          <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:11px;color:var(--dim2);">02</span><span style="font-size:17px;font-weight:800;color:#dff5e6;">Headless GUI</span><span style="font-size:13px;color:var(--accent);font-family:'Noto Sans HK',sans-serif;">隱形桌面</span></div>
+          <div class="i-en" style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55;">Real apps run on an off-screen desktop; the live screen only flips over for a human login.</div>
+          <div class="i-zh" style="font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.6;font-family:'Noto Sans HK',sans-serif;">真 app 喺離螢幕嘅桌面行；要你 login 先切個畫面出嚟。</div>
+          <div class="play" style="display:inline-block;margin-top:12px;font-size:12px;color:var(--accent);border:1px solid var(--edge);border-radius:7px;padding:7px 13px;transition:all .14s;">▶ 全螢幕睇 · WATCH</div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- planned -->
+    <div style="margin-top:18px;border:1px dashed var(--edge);border-radius:12px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>
+        <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:11px;color:var(--dim2);">03</span><span style="font-size:15px;font-weight:700;color:var(--dim);">Ephemeral WSL</span><span style="font-size:12.5px;color:var(--dim2);font-family:'Noto Sans HK',sans-serif;">臨時 Linux 盒仔</span></div>
+        <div class="i-en" style="font-size:12px;color:var(--dim2);margin-top:5px;">Spin up a throwaway Alpine box, run a command, tear it down — next in the reel.</div>
+        <div class="i-zh" style="font-size:12px;color:var(--dim2);margin-top:5px;font-family:'Noto Sans HK',sans-serif;">開個用完即棄嘅 Alpine、行個 command、拆咗佢 —— 下一條就到佢。</div>
+      </div>
+      <span style="font-size:11px;letter-spacing:1px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:6px 13px;flex:none;">即將推出 · COMING</span>
+    </div>
+
+    <div style="margin-top:22px;font-size:12px;color:var(--dim2);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="i-en">Tip: inside a video, ← → scrub, space plays, 0 restarts. Each clip loops in your browser.</span>
+      <span class="i-zh" style="font-family:'Noto Sans HK',sans-serif;">貼士：入到條片，← → 拖時間、space 播放、0 重頭。每條片會喺你個瀏覽器 loop 住播。</span>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:4;border-top:1px solid var(--edge);background:#070b08;margin-top:30px;">
+    <div style="max-width:1200px;margin:0 auto;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--dim2);">
+      <a href="Home.dc.html" style="color:var(--dim);" style-hover="color:var(--accent);">← 首頁 HOME</a>
+      <a href="Terminal.dc.html" style="color:var(--accent);">試玩模擬器 TRY THE TERMINAL →</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){ super(props); this.lang = 'en'; }
+  componentDidMount(){ let l='en'; try { l=localStorage.getItem('llcu-lang')||'en'; } catch(e){} this.setLang(l); }
+  setLang(l){ this.lang=l; if (this.rootEl) this.rootEl.dataset.lang=l; try { localStorage.setItem('llcu-lang',l); } catch(e){} }
+  applyLang(){ if (this.rootEl) this.rootEl.dataset.lang=this.lang; }
+  renderVals(){
+    return {
+      setRoot:(el)=>{ this.rootEl=el; this.applyLang(); },
+      setEN:()=>this.setLang('en'), setZH:()=>this.setLang('zh'), setBoth:()=>this.setLang('both'),
+    };
+  }
+}
+</script>
+</body>
+</html>

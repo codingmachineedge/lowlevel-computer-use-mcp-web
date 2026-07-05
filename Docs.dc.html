@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#0a0f0b;font-family:'JetBrains Mono','Noto Sans HK',monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(53,224,112,0.28)}
+  [data-lang="en"] .i-zh{display:none !important}
+  [data-lang="zh"] .i-en{display:none !important}
+  [data-lang="en"] .langbtn-en,[data-lang="zh"] .langbtn-zh,[data-lang="both"] .langbtn-both{background:#35e070 !important;color:#06120a !important;border-color:#35e070 !important}
+  .toc a:hover{color:#35e070 !important}
+  .tool{border-top:1px dashed var(--edge);padding:13px 0}
+  .tool:first-child{border-top:0}
+  .pill{font-size:9px;letter-spacing:1px;color:#5f9d76;border:1px solid #16301e;border-radius:4px;padding:2px 6px;flex:none}
+  .pm{font-size:11.5px;color:#3f6b4e;margin-top:6px;line-height:1.75}
+  .pm b{color:#83c99a;font-weight:500}
+  .rt{font-size:11.5px;color:#3f6b4e;margin-top:3px;line-height:1.6}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" data-lang="en" style="position:relative;background:#0a0f0b;color:#5f9d76;font-family:'JetBrains Mono','Noto Sans HK',monospace;--accent:#35e070;--edge:#16301e;--dim:#5f9d76;--dim2:#3f6b4e;--glow:0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);">
+
+  <!-- NAV -->
+  <div style="position:sticky;top:0;z-index:40;background:rgba(9,14,10,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;gap:14px;flex-wrap:wrap;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;flex:none;">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:var(--glow);"></span>
+        <span style="font-size:13.5px;font-weight:600;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:17px;font-size:11.5px;letter-spacing:0.5px;color:var(--dim2);">
+        <a href="Home.dc.html" style-hover="color:var(--accent);">首頁 HOME</a>
+        <a href="Wiki.dc.html" style-hover="color:var(--accent);">百科 WIKI</a>
+        <a href="Docs.dc.html" style="color:var(--accent);">文檔 DOCS</a>
+        <a href="Install.dc.html" style-hover="color:var(--accent);">安裝 INSTALL</a>
+        <a href="Terminal.dc.html" style-hover="color:var(--accent);">模擬器 TERM</a>
+        <a href="Videos.dc.html" style-hover="color:var(--accent);">影片 VIDEOS</a>
+        <div style="display:flex;align-items:center;gap:0;border:1px solid var(--edge);border-radius:7px;overflow:hidden;margin-left:2px;">
+          <button class="langbtn-en" onClick="{{ setEN }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">EN</button>
+          <button class="langbtn-zh" onClick="{{ setZH }}" style="border:0;border-right:1px solid var(--edge);background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">粵</button>
+          <button class="langbtn-both" onClick="{{ setBoth }}" style="border:0;background:#0d150f;color:var(--dim);font-family:inherit;font-size:11px;padding:6px 9px;cursor:pointer;">雙</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:210px 1fr;gap:0;">
+
+    <!-- TOC -->
+    <aside class="toc" style="position:sticky;top:53px;align-self:start;height:calc(100vh - 53px);overflow-y:auto;border-right:1px solid var(--edge);padding:26px 16px 40px;font-size:12px;">
+      <div style="color:var(--dim2);letter-spacing:2px;font-size:10.5px;margin-bottom:12px;">參數 · REFERENCE</div>
+      <div style="display:flex;flex-direction:column;gap:1px;">
+        <a href="#mk" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Mouse &amp; keyboard</a>
+        <a href="#shell" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Shell</a>
+        <a href="#win" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Windows</a>
+        <a href="#bg" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Background</a>
+        <a href="#proc" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Processes</a>
+        <a href="#shot" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Screenshots</a>
+        <a href="#rec" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Recording</a>
+        <a href="#hdesk" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Headless (Win)</a>
+        <a href="#vdisp" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Virtual display (Linux)</a>
+        <a href="#ahk" style="color:var(--dim);padding:5px 8px;border-radius:6px;">AutoHotkey</a>
+        <a href="#wsl" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Ephemeral WSL</a>
+        <a href="#admin" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Admin &amp; boot</a>
+        <a href="#flows" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Workflows</a>
+        <a href="#gotchas" style="color:var(--dim);padding:5px 8px;border-radius:6px;">Gotchas</a>
+      </div>
+      <div style="margin-top:16px;border-top:1px solid var(--edge);padding-top:12px;font-size:10.5px;color:var(--dim2);line-height:1.6;">X = cross-platform<br>W = Windows only<br>L = Linux only</div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main style="padding:34px 40px 80px;min-width:0;">
+      <div style="font-size:12px;letter-spacing:2.5px;color:var(--accent);">◢ 文檔 · REFERENCE</div>
+      <h1 class="i-en" style="margin:10px 0 0;font-size:38px;line-height:1.06;font-weight:800;letter-spacing:-1px;color:#e9fff0;">All 53 tools, exact parameters.</h1>
+      <h1 class="i-zh" style="margin:10px 0 0;font-size:34px;line-height:1.12;font-weight:900;color:#e9fff0;font-family:'Noto Sans HK',sans-serif;">53 個工具，逐個參數講清。</h1>
+      <p class="i-en" style="margin:12px 0 0;font-size:13.5px;line-height:1.6;color:var(--dim2);max-width:800px;"><span style="color:#f2b23a;">*</span> marks required params. Parameter names, values and returns are English — they're code. Section intros follow your language setting.</p>
+      <p class="i-zh" style="margin:12px 0 0;font-size:13px;line-height:1.68;color:var(--dim2);max-width:800px;font-family:'Noto Sans HK',sans-serif;"><span style="color:#f2b23a;">*</span> 代表必填。參數名、數值、回傳都係英文 —— 本身就係 code。段落引言會跟你揀嘅語言。</p>
+
+      <!-- MOUSE & KEYBOARD -->
+      <section id="mk" style="scroll-margin-top:64px;margin-top:34px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Mouse &amp; keyboard <span class="pill" style="display:inline-block;">X</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">get_screen_size</span><span style="font-size:12px;color:var(--dim);">primary screen resolution</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, width, height}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">get_cursor_position</span><span style="font-size:12px;color:var(--dim);">current cursor position (screen px)</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, x, y}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">mouse_move</span></div><div class="pm"><b>*x</b> int≥0 · <b>*y</b> int≥0 · <b>duration</b> float 0–10 (animate)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, x, y}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">mouse_click</span><span style="font-size:12px;color:var(--dim);">omit x/y = click at cursor</span></div><div class="pm"><b>x</b> <b>y</b> int · <b>button</b> left|right|middle · <b>clicks</b> 1–5 · <b>interval</b> float · <b>hwnd</b> / <b>window_title</b> (background) · <b>display</b> (linux)</div><div class="rt"><span style="color:var(--accent);">→</span> fg {ok, button, clicks, x, y} · bg {ok, mode:"background", window_hwnd, target_hwnd, client_x, client_y}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">mouse_drag</span></div><div class="pm"><b>start_x</b> <b>start_y</b> (omit = cursor) · <b>*end_x</b> <b>*end_y</b> · <b>button</b> · <b>duration</b> float 0–10 (0.25)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, end_x, end_y, button}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">mouse_scroll</span></div><div class="pm"><b>*amount</b> int (+ up / − down) · <b>x</b> <b>y</b> (move first)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, scrolled}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">type_text</span></div><div class="pm"><b>*text</b> str · <b>interval</b> float 0–2 · <b>hwnd</b> / <b>window_title</b> (background WM_CHAR / XSendEvent) · <b>display</b> (linux)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, typed_chars} · bg {ok, mode:"background", window_hwnd, chars}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">press_keys</span></div><div class="pm"><b>*keys</b> list[str] 1–6 — e.g. ["ctrl","c"], ["alt","tab"], ["f5"]</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, keys}</div></div>
+        </div>
+      </section>
+
+      <!-- SHELL -->
+      <section id="shell" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Shell <span class="pill" style="display:inline-block;">X</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">run_command</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>*command</b> str · <b>shell</b> bool (true) · <b>cwd</b> str · <b>timeout</b> float 1–3600 (60)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, returncode, stdout, stderr, timed_out}</div></div>
+        </div>
+      </section>
+
+      <!-- WINDOWS -->
+      <section id="win" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Window management <span class="pill" style="display:inline-block;">X</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">list_windows</span></div><div class="pm"><b>title_filter</b> str (contains, case-insens.) · <b>include_empty_titles</b> bool</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, count, windows:[{title, handle, left, top, width, height, is_minimized, is_maximized, is_active}]}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">get_active_window</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, window:{…}|null}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">move_window</span></div><div class="pm"><b>*x</b> <b>*y</b> · <b>title</b> (substr) or <b>handle</b> int · <b>display</b> (linux)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, window:{…}}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">resize_window</span></div><div class="pm"><b>*width</b> ≥1 · <b>*height</b> ≥1 · <b>title</b>/<b>handle</b> · <b>display</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, window:{…}}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">window_action</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">close = destructive</span></div><div class="pm"><b>*action</b> focus|minimize|maximize|restore|close · <b>title</b>/<b>handle</b> · <b>display</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, action, window|closed:true}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">show_window</span><span style="font-size:12px;color:var(--dim);">restore + foreground (for a login)</span></div><div class="pm"><b>hwnd</b>/<b>window_title</b> · <b>display</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, hwnd, visible:true}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">hide_window</span></div><div class="pm"><b>hwnd</b>/<b>window_title</b> · <b>minimize</b> bool (else SW_HIDE) · <b>display</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, hwnd, visible:false, minimized}</div></div>
+        </div>
+      </section>
+
+      <!-- BACKGROUND -->
+      <section id="bg" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Background / unfocused targeting <span class="pill" style="display:inline-block;">X</span></h2>
+        <p class="i-en" style="font-size:12.5px;color:var(--dim);margin:8px 0 0;">Also: pass hwnd/window_title to mouse_click, type_text, screenshot.</p>
+        <p class="i-zh" style="font-size:12.5px;color:var(--dim);margin:8px 0 0;font-family:'Noto Sans HK',sans-serif;">另外：mouse_click、type_text、screenshot 都收 hwnd/window_title。</p>
+        <div style="margin-top:10px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">list_child_windows</span></div><div class="pm"><b>hwnd</b>/<b>window_title</b> · <b>display</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, parent_hwnd, count, children:[{handle, class, text, left, top, width, height, visible}]} — coords relative to parent</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">win_set_control_text</span><span style="font-size:12px;color:var(--dim);">WM_SETTEXT — most reliable bg text</span></div><div class="pm"><b>*text</b> · <b>hwnd</b> (control, preferred)/<b>window_title</b> · <b>display</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, target_hwnd, text_len}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">win_send_keys</span></div><div class="pm"><b>*keys</b> list[str] 1–6 · <b>hwnd</b>/<b>window_title</b> · <b>display</b> — modifier combos unreliable via messages</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, window_hwnd, keys}</div></div>
+        </div>
+      </section>
+
+      <!-- PROCESSES -->
+      <section id="proc" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Processes <span class="pill" style="display:inline-block;">X</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">list_processes</span></div><div class="pm"><b>name_filter</b> str · <b>sort_by</b> memory|cpu|name|pid · <b>limit</b> 1–1000 (50)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, count, processes:[{pid, name, username, memory_mb, cpu_percent}]}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">kill_process</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>pid</b> int or <b>name</b> str (kills ALL by exact name) · <b>force</b> bool</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, killed:[{pid, name}], count, errors?}</div></div>
+        </div>
+      </section>
+
+      <!-- SCREENSHOTS -->
+      <section id="shot" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Screenshots &amp; images <span class="pill" style="display:inline-block;">X</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">screenshot</span></div><div class="pm"><b>monitor</b> int (0 all,1 primary…) · <b>region</b> [l,t,w,h] · <b>output_path</b> · <b>hwnd</b>/<b>window_title</b> (PrintWindow bg) · <b>client_only</b> bool · <b>display</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, path, width, height} · window +{mode:"window", window_hwnd, rendered_ok}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">crop_image</span></div><div class="pm"><b>*input_path</b> · <b>*left</b> <b>*top</b> ≥0 · <b>*width</b> <b>*height</b> ≥1 · <b>output_path</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, path, width, height}</div></div>
+        </div>
+      </section>
+
+      <!-- RECORDING -->
+      <section id="rec" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Screen recording <span class="pill" style="display:inline-block;">X</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">start_screen_recording</span><span style="font-size:12px;color:var(--dim);">one at a time</span></div><div class="pm"><b>fps</b> 1–60 (15) · <b>monitor</b> ≥1 · <b>region</b> [l,t,w,h] · <b>output_path</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, path, fps, monitor, recording:true}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">stop_screen_recording</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, path, frames, duration_seconds}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">recording_status</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, recording, path, frames, elapsed_seconds}</div></div>
+        </div>
+      </section>
+
+      <!-- HEADLESS WIN -->
+      <section id="hdesk" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Headless desktop <span class="pill" style="display:inline-block;">W</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">create_headless_desktop</span></div><div class="pm"><b>name</b> str ("LowLevelCUHeadless")</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, name, handle, full}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">launch_on_headless_desktop</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>name</b> · <b>*command</b> str</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, desktop, pid, command}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">list_headless_windows</span></div><div class="pm"><b>name</b> str</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, name, count, windows:[{handle, title, class, width, height}]}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">show_headless_desktop</span><span style="font-size:12px;color:var(--dim);">SwitchDesktop → interactive (login)</span></div><div class="pm"><b>name</b> str</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, name, visible:true, note}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">hide_headless_desktop</span></div><div class="pm"><b>name</b> str</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, restored:true}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">close_headless_desktop</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>name</b> — close apps on it first</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, name, closed}</div></div>
+        </div>
+      </section>
+
+      <!-- VIRTUAL DISPLAY -->
+      <section id="vdisp" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Virtual display / Xvfb <span class="pill" style="display:inline-block;">L</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">linux_status</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, display, session_type, xdotool, wmctrl, xvfb, imagemagick_import, scrot}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">create_virtual_display</span></div><div class="pm"><b>display</b> 1–9999 (99) · <b>width</b> (1280) · <b>height</b> (800) · <b>depth</b> (24)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, display:":99", size, pid}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">launch_on_virtual_display</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>display</b> (99) · <b>*command</b> str</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, display, pid, command}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">list_virtual_display_windows</span></div><div class="pm"><b>display</b> (99)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, display, count, windows:[…]}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">screenshot_virtual_display</span></div><div class="pm"><b>display</b> (99) · <b>output_path</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, path, width, height, display}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">stop_virtual_display</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>display</b> (99) — kills apps + Xvfb</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, display, stopped}</div></div>
+        </div>
+      </section>
+
+      <!-- AHK -->
+      <section id="ahk" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">AutoHotkey <span class="pill" style="display:inline-block;">W</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">ahk_status</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, installed, path?, version?, hint?} — set LOWLEVEL_CU_AHK to point at an interpreter</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">run_ahk</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>*code</b> str (must ExitApp) · <b>args</b> list · <b>timeout</b> float · <b>exe_path</b> — emit via FileAppend …,"*"</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, returncode, stdout, stderr, exe}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">ahk_control_send</span></div><div class="pm"><b>*text</b> · <b>*window</b> ("ahk_id &lt;hwnd&gt;" / "ahk_exe notepad.exe" / title) · <b>control</b> · <b>as_keys</b> bool · <b>timeout</b></div><div class="rt"><span style="color:var(--accent);">→</span> AHK result</div></div>
+        </div>
+      </section>
+
+      <!-- WSL -->
+      <section id="wsl" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Ephemeral WSL <span class="pill" style="display:inline-block;">W</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">wsl_status</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, available, version?, status?, reason?}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">wsl_list_distros</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, count, distros:[{name, state, version, default}]}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">wsl_create_temp</span></div><div class="pm"><b>name</b> · <b>rootfs_url</b> (latest Alpine) · <b>clone_from</b> · <b>base_tar</b> · <b>timeout</b> 10–7200 (1800)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, name, install_dir, source}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">wsl_run</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>*distro</b> · <b>*command</b> · <b>user</b> · <b>cwd</b> · <b>timeout</b></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, distro, returncode, stdout, stderr}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">wsl_list_temp</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, count, distros:[{name, install_dir, source, created_at}]}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">wsl_destroy</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">irreversible</span></div><div class="pm"><b>*name</b> · <b>remove_files</b> bool (true)</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, name, destroyed:true}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">wsl_destroy_all_temp</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, destroyed, count}</div></div>
+        </div>
+      </section>
+
+      <!-- ADMIN -->
+      <section id="admin" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:22px;">
+        <h2 style="font-size:20px;font-weight:800;color:#e9fff0;margin:0;">Run-as-admin &amp; boot <span class="pill" style="display:inline-block;">W</span></h2>
+        <div style="margin-top:12px;">
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">is_admin</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, is_admin, platform}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">run_command_as_admin</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>*command</b> · <b>timeout</b> 1–3600 (120) — UAC unless already elevated</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, returncode, output, elevated_prompt}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">install_startup</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="pm"><b>run_as_admin</b> bool (true, RunLevel Highest) · <b>http</b> bool (true) · <b>host</b> (127.0.0.1) · <b>port</b> (8765) — logon Scheduled Task</div><div class="rt"><span style="color:var(--accent);">→</span> {ok, task_name, run_as_admin, mode, endpoint, output}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">uninstall_startup</span><span style="font-size:9px;color:#f2b23a;border:1px solid color-mix(in srgb,#f2b23a 30%,transparent);border-radius:4px;padding:2px 6px;">destructive</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, task_name, output}</div></div>
+          <div class="tool"><div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;"><span style="font-size:14px;font-weight:700;color:#cfeed9;">startup_status</span></div><div class="rt"><span style="color:var(--accent);">→</span> {ok, installed, details, task_name}</div></div>
+        </div>
+      </section>
+
+      <!-- WORKFLOWS -->
+      <section id="flows" style="scroll-margin-top:64px;margin-top:34px;border-top:1px solid var(--edge);padding-top:24px;">
+        <h2 style="font-size:22px;font-weight:800;color:#e9fff0;margin:0;">Workflows · 常用流程</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+          <div style="background:#060b07;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:12px;color:var(--accent);letter-spacing:0.5px;margin-bottom:8px;">背景自動化 · Background (no focus steal)</div><div style="font-size:11.5px;line-height:1.85;color:#cfeed9;white-space:pre-wrap;">list_windows { "title_filter": "Notepad" }
+list_child_windows { "window_title": "Notepad" }
+win_set_control_text { "hwnd": 4523, "text": "hi" }
+screenshot { "window_title": "Notepad" }</div></div>
+          <div style="background:#060b07;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:12px;color:var(--accent);letter-spacing:0.5px;margin-bottom:8px;">隱形桌面 · Headless (Windows)</div><div style="font-size:11.5px;line-height:1.85;color:#cfeed9;white-space:pre-wrap;">create_headless_desktop { "name": "work" }
+launch_on_headless_desktop { "name":"work", "command":"notepad.exe" }
+list_headless_windows { "name": "work" }
+screenshot { "hwnd": 2495156 }</div></div>
+          <div style="background:#060b07;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:12px;color:var(--accent);letter-spacing:0.5px;margin-bottom:8px;">出嚟 login 再收 · Show for login</div><div style="font-size:11.5px;line-height:1.85;color:#cfeed9;white-space:pre-wrap;">show_headless_desktop { "name": "work" }
+// … user signs in …
+hide_headless_desktop { "name": "work" }</div></div>
+          <div style="background:#060b07;border:1px solid var(--edge);border-radius:11px;padding:16px;"><div style="font-size:12px;color:var(--accent);letter-spacing:0.5px;margin-bottom:8px;">臨時 Linux · Throwaway WSL</div><div style="font-size:11.5px;line-height:1.85;color:#cfeed9;white-space:pre-wrap;">wsl_create_temp {}
+wsl_run { "distro":"llcu-tmp-…", "command":"apk add curl" }
+wsl_destroy { "name": "llcu-tmp-…" }</div></div>
+        </div>
+      </section>
+
+      <!-- GOTCHAS -->
+      <section id="gotchas" style="scroll-margin-top:64px;margin-top:30px;border-top:1px solid var(--edge);padding-top:24px;">
+        <h2 style="font-size:22px;font-weight:800;color:#e9fff0;margin:0;">Gotchas · 伏位</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px;">
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:10px;padding:14px 16px;"><div style="font-size:12.5px;color:#f2c869;font-weight:600;">Synthetic input ignored</div><div class="i-en" style="font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.6;">Apps reading raw/DirectInput or GetAsyncKeyState ignore PostMessage/WM_CHAR and XSendEvent (e.g. xterm allowSendEvents:false). Use win_set_control_text, AHK ControlSend, or focus first.</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:5px;line-height:1.65;font-family:'Noto Sans HK',sans-serif;">用 raw/DirectInput 或者 GetAsyncKeyState 嘅 app 會唔理 PostMessage/WM_CHAR 同 XSendEvent（例如 xterm allowSendEvents:false）。改用 win_set_control_text、AHK ControlSend，或者先 focus。</div></div>
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:10px;padding:14px 16px;"><div style="font-size:12.5px;color:#f2c869;font-weight:600;">PrintWindow renders black</div><div class="i-en" style="font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.6;">A few GPU-exclusive surfaces capture black — fall back to a region screenshot.</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:5px;line-height:1.65;font-family:'Noto Sans HK',sans-serif;">少數 GPU 獨佔畫面會影到黑一片 —— 改用區域 screenshot。</div></div>
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:10px;padding:14px 16px;"><div style="font-size:12.5px;color:#f2c869;font-weight:600;">Route input to Xvfb</div><div class="i-en" style="font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.6;">On a virtual display, pass the display field to click/type/screenshot or the default :0 is used and the window won't be found. Pure Wayland windows aren't controllable.</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:5px;line-height:1.65;font-family:'Noto Sans HK',sans-serif;">喺虛擬顯示器要將 display 傳去 click/type/screenshot，否則會用預設 :0 搵唔到個窗。純 Wayland 窗控制唔到。</div></div>
+          <div style="background:#0b120d;border:1px solid var(--edge);border-radius:10px;padding:14px 16px;"><div style="font-size:12.5px;color:#f2c869;font-weight:600;">Resource hygiene</div><div class="i-en" style="font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.6;">Pair every create with a destroy/stop/close. Captures default to ~/lowlevel-computer-use-captures (override with LOWLEVEL_CU_CAPTURE_DIR).</div><div class="i-zh" style="font-size:12px;color:var(--dim);margin-top:5px;line-height:1.65;font-family:'Noto Sans HK',sans-serif;">每個 create 都要配 destroy/stop/close。擷取預設放 ~/lowlevel-computer-use-captures（用 LOWLEVEL_CU_CAPTURE_DIR 改）。</div></div>
+        </div>
+      </section>
+
+      <div style="margin-top:36px;border-top:1px solid var(--edge);padding-top:20px;display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="Terminal.dc.html" style="font-size:12.5px;background:var(--accent);color:#06120a;font-weight:700;border-radius:8px;padding:10px 16px;">▶ 去模擬器試 TRY IN TERMINAL →</a>
+        <a href="Wiki.dc.html" style="font-size:12.5px;border:1px solid var(--edge);color:#cfeed9;border-radius:8px;padding:10px 16px;" style-hover="border-color:var(--accent);color:var(--accent);">睇概念 WIKI →</a>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){ super(props); this.lang = 'en'; }
+  componentDidMount(){ let l='en'; try { l=localStorage.getItem('llcu-lang')||'en'; } catch(e){} this.setLang(l); }
+  setLang(l){ this.lang=l; if (this.rootEl) this.rootEl.dataset.lang=l; try { localStorage.setItem('llcu-lang',l); } catch(e){} }
+  applyLang(){ if (this.rootEl) this.rootEl.dataset.lang=this.lang; }
+  renderVals(){
+    return {
+      setRoot:(el)=>{ this.rootEl=el; this.applyLang(); },
+      setEN:()=>this.setLang('en'), setZH:()=>this.setLang('zh'), setBoth:()=>this.setLang('both'),
+    };
+  }
+}
+</script>
+</body>
+</html>

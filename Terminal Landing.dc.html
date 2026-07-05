@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#0a0f0b;font-family:'JetBrains Mono',monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}
+  @keyframes blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  @keyframes scanmove{0%{transform:translateY(-180px)}100%{transform:translateY(1400px)}}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" style="position:relative;background:#0a0f0b;color:var(--dim);font-family:'JetBrains Mono',monospace;overflow:hidden;--accent:#35e070;--dim:color-mix(in srgb, var(--accent) 46%, #a4bcac);--dim2:color-mix(in srgb, var(--accent) 52%, #6a8a76);--edge:color-mix(in srgb, var(--accent) 24%, #0c130d);--glow:0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);--scan-display:block;">
+
+  <!-- background layers -->
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.016) 1px,transparent 1px);background-size:46px 46px;"></div>
+
+  <!-- ================= NAV ================= -->
+  <div style="position:sticky;top:0;z-index:10;background:rgba(9,14,10,0.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;">
+      <a href="#top" style="display:flex;align-items:center;gap:10px;">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:var(--glow);"></span>
+        <span style="font-size:14.5px;font-weight:600;letter-spacing:0.2px;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:24px;font-size:12.5px;letter-spacing:1px;color:var(--dim2);">
+        <a href="#features" style="cursor:pointer;" style-hover="color:var(--accent);">FEATURES</a>
+        <a href="#autopilot" style="cursor:pointer;" style-hover="color:var(--accent);">AUTOPILOT</a>
+        <a href="#cheap" style="cursor:pointer;" style-hover="color:var(--accent);">CHEAP VERSION</a>
+        <a href="#install" style="cursor:pointer;" style-hover="color:var(--accent);">INSTALL</a>
+        <a href="https://github.com/codingmachineedge/lowlevel-computer-use-mcp" target="_blank" rel="noopener noreferrer" style="border:1px solid var(--edge);border-radius:7px;padding:7px 13px;color:var(--accent);cursor:pointer;transition:all .15s;" style-hover="background:var(--accent);color:#06120a;border-color:var(--accent);">GITHUB ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section id="top" style="position:relative;z-index:4;">
+    <div style="max-width:1320px;margin:0 auto;padding:66px 48px 60px;">
+      <div style="font-size:14px;color:var(--dim2);margin:0 0 22px;">
+        <span style="color:var(--accent);">~/mcp</span> <span style="color:var(--dim2);">$</span> lowlevel-computer-use-mcp<span style="display:inline-block;width:9px;height:17px;background:var(--accent);margin-left:6px;vertical-align:-3px;animation:blink 1.1s step-end infinite;box-shadow:var(--glow);"></span>
+      </div>
+      <h1 style="margin:0;font-size:62px;line-height:1.05;font-weight:800;letter-spacing:-1.4px;color:#e9fff0;">Raw desktop control,<br>exposed as <span style="color:var(--accent);text-shadow:var(--glow);">MCP tools</span>.</h1>
+      <p style="margin:24px 0 0;font-size:19px;line-height:1.55;color:var(--dim);max-width:760px;font-weight:400;">Mouse, keyboard, windows, processes, screenshots and shell — driven by Claude&nbsp;Code, Codex or Claude&nbsp;Desktop. In the background. Even headless. On Windows, Linux and WSL.</p>
+
+      <div style="display:grid;grid-template-columns:1.12fr 0.88fr;gap:44px;align-items:start;margin-top:44px;">
+        <!-- terminal -->
+        <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);">
+          <div style="display:flex;align-items:center;justify-content:space-between;height:42px;padding:0 16px;border-bottom:1px solid var(--edge);background:#0a110c;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:var(--glow);"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--edge);display:inline-block;"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--edge);display:inline-block;"></span>
+              <span style="margin-left:8px;font-size:12px;color:var(--dim2);">session · background targeting</span>
+            </div>
+            <span style="font-size:10.5px;letter-spacing:1.5px;color:var(--dim2);">◐ CONNECTED</span>
+          </div>
+          <div style="padding:20px 22px;font-size:14.5px;line-height:1.95;">
+            <div><span style="color:var(--accent);">›</span> <span style="color:#cfeed9;">list_windows</span> <span style="color:var(--dim2);">{ "title_filter": "Notepad" }</span></div>
+            <div><span style="color:var(--dim2);">{</span> "ok": <span style="color:var(--accent);">true</span><span style="color:var(--dim2);">,</span> "count": 1, "windows": [ { "title": "Untitled - Notepad", "handle": 23924320 } ] <span style="color:var(--dim2);">}</span></div>
+            <div style="margin-top:8px;"><span style="color:var(--accent);">›</span> <span style="color:#cfeed9;">mouse_click</span> <span style="color:var(--dim2);">{ "hwnd": 23924320, "x": 200, "y": 120 }</span></div>
+            <div><span style="color:var(--dim2);">{</span> "ok": <span style="color:var(--accent);">true</span><span style="color:var(--dim2);">,</span> "button": "left", "clicks": 1, "x": 200, "y": 120, "target": "background" <span style="color:var(--dim2);">}</span></div>
+            <div style="margin-top:8px;"><span style="color:var(--accent);">›</span> <span style="color:#cfeed9;">type_text</span> <span style="color:var(--dim2);">{ "hwnd": 23924320, "text": "typed without focus" }</span></div>
+            <div><span style="color:var(--dim2);">{</span> "ok": <span style="color:var(--accent);">true</span> <span style="color:var(--dim2);">}</span></div>
+            <div style="margin-top:8px;"><span style="color:var(--accent);">›</span> <span style="color:#cfeed9;">screenshot</span> <span style="color:var(--dim2);">{ "hwnd": 23924320 }</span></div>
+            <div><span style="color:var(--dim2);">{</span> "ok": <span style="color:var(--accent);">true</span><span style="color:var(--dim2);">,</span> "path": "~/captures/win.png", "width": 1280, "height": 720 <span style="color:var(--dim2);">}</span><span style="display:inline-block;width:8px;height:15px;background:var(--accent);margin-left:6px;vertical-align:-2px;animation:blink 1.1s step-end infinite;"></span></div>
+          </div>
+        </div>
+        <!-- props -->
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div>
+            <div style="font-size:13px;letter-spacing:1.5px;color:var(--accent);margin-bottom:8px;">◢ BACKGROUND</div>
+            <div style="font-size:14.5px;line-height:1.5;color:var(--dim);">Click &amp; type into any window via Win32 messages — without focusing or foregrounding it.</div>
+          </div>
+          <div>
+            <div style="font-size:13px;letter-spacing:1.5px;color:var(--accent);margin-bottom:8px;">◢ HEADLESS</div>
+            <div style="font-size:14.5px;line-height:1.5;color:var(--dim);">Run real GUI apps on an off-screen desktop; reveal them only when a human login is needed.</div>
+          </div>
+          <div>
+            <div style="font-size:13px;letter-spacing:1.5px;color:var(--accent);margin-bottom:8px;">◢ 53 TOOLS</div>
+            <div style="font-size:14.5px;line-height:1.5;color:var(--dim);">Mouse, windows, processes, recording, AutoHotkey, WSL — one JSON contract: { ok: true, … }.</div>
+          </div>
+          <div style="border-top:1px solid var(--edge);padding-top:18px;font-size:12.5px;line-height:1.7;color:var(--dim2);">
+            <span style="color:var(--dim);">RUNS ON</span>&nbsp;&nbsp;Windows · Linux (X11 / Xvfb) · WSL
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0d140e;border:1px dashed var(--edge);border-radius:10px;padding:17px 20px;">
+        <div style="font-size:15.5px;color:#cfeed9;"><span style="color:var(--accent);">$</span> uv run lowlevel-computer-use-mcp-installer</div>
+        <span style="font-size:11px;letter-spacing:1px;color:var(--accent);border:1px solid var(--edge);border-radius:6px;padding:7px 14px;cursor:pointer;transition:all .15s;" style-hover="background:var(--accent);color:#06120a;border-color:var(--accent);">COPY</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;">
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">mouse</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">keyboard</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">windows</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">processes</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">screenshots</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">recording</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">headless</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">admin</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">autohotkey</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">wsl</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">linux</span>
+        <span style="font-size:12.5px;color:var(--dim2);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;transition:all .15s;" style-hover="color:var(--accent);border-color:var(--accent);">startup</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" style="position:relative;z-index:4;background:#080c09;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:88px 48px;">
+      <div style="font-size:12.5px;letter-spacing:2.5px;color:var(--accent);font-weight:500;">◢ CAPABILITIES</div>
+      <h2 style="margin:14px 0 0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-0.8px;color:#e9fff0;">Everything it can drive.</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--dim);max-width:720px;">Fourteen capability groups, 53 tools. Every tool returns <span style="color:var(--accent);">{ "ok": true, … }</span> on success or <span style="color:#f2b23a;">{ "ok": false, "error": … }</span> on failure.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;">
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">01</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WIN · LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Mouse</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Move, click, double / right / middle, drag and scroll at exact coordinates.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">mouse_click · mouse_drag · mouse_scroll</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">02</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WIN · LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Keyboard</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Type text and press hotkey combinations — Ctrl+C, Alt+Tab, anything.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">type_text · press_keys</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">03</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WIN · LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Windows</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">List, move, resize, focus, minimize, maximize, restore, close, show / hide.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">list_windows · window_action</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">04</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WIN · LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Processes</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">List everything running; kill a process by PID or by name.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">list_processes · kill_process</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">05</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">ALL</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Shell</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Run arbitrary system commands and capture stdout, stderr and exit code.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">run_command</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">06</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WIN · LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Screenshots</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">All monitors, one monitor, a region, or a single window via PrintWindow.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">screenshot · crop_image</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">07</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WIN · LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Screen recording</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Record a monitor or region to mp4 in the background; poll status; stop.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">start_screen_recording</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--accent);border-radius:12px;padding:22px 22px 24px;transition:all .15s;box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);" style-hover="background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--accent);">08</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WIN · LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:var(--accent);margin-top:12px;text-shadow:var(--glow);">Background targeting</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Deliver clicks, text and captures to an exact window without focusing it.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">win_set_control_text · win_send_keys</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">09</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WINDOWS</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Headless GUI</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Run real GUI apps on an off-screen desktop; show only for a human login.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">create_headless_desktop</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">10</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WINDOWS</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Run-as-admin</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Per-command UAC elevation, or run the whole server elevated. Check status.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">run_command_as_admin · is_admin</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">11</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WINDOWS</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">AutoHotkey</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">ControlSend / ControlClick for rock-solid background input; run any AHK script.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">ahk_control_send · run_ahk</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">12</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">LINUX</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Linux / X11</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Native X11 automation plus Xvfb virtual displays for headless-with-GUI.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">create_virtual_display</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">13</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WINDOWS</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Ephemeral WSL</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Spin up a throwaway Alpine distro on demand, run commands, tear it down.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">wsl_create_temp · wsl_run</div>
+        </div>
+
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:22px 22px 24px;transition:all .15s;" style-hover="border-color:var(--accent);background:#0d150f;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--dim2);">14</span><span style="font-size:10px;color:var(--dim2);letter-spacing:1px;">WINDOWS</span></div>
+          <div style="font-size:18px;font-weight:700;color:#dff5e6;margin-top:12px;">Auto-start on boot</div>
+          <div style="font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:8px;">Register a logon scheduled task that launches the server in HTTP mode.</div>
+          <div style="font-size:11.5px;color:var(--accent);margin-top:14px;">install_startup · startup_status</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BACKGROUND DEEP-DIVE ================= -->
+  <section id="background" style="position:relative;z-index:4;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:88px 48px;display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;">
+      <div>
+        <div style="font-size:12.5px;letter-spacing:2.5px;color:var(--accent);font-weight:500;">◢ WITHOUT FOCUSING IT</div>
+        <h2 style="margin:14px 0 0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-0.8px;color:#e9fff0;">Drive a window<br>in the background.</h2>
+        <p style="margin:18px 0 0;font-size:16.5px;line-height:1.62;color:var(--dim);">Pass <span style="color:var(--accent);">hwnd</span> or <span style="color:var(--accent);">window_title</span> to <span style="color:#cfeed9;">mouse_click</span>, <span style="color:#cfeed9;">type_text</span> or <span style="color:#cfeed9;">screenshot</span>. Input is delivered by Win32 message and capture uses PrintWindow — so the target never has to come forward, even minimized or off-screen.</p>
+        <p style="margin:16px 0 0;font-size:13.5px;line-height:1.6;color:var(--dim2);border-left:2px solid var(--edge);padding-left:14px;">Caveat: apps using raw / DirectInput ignore synthetic messages. For those, reach for the AutoHotkey <span style="color:var(--dim);">ahk_control_send</span> tool.</p>
+      </div>
+      <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);">
+        <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-bottom:1px solid var(--edge);background:#0a110c;">
+          <span style="width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;"></span>
+          <span style="font-size:11.5px;color:var(--dim2);margin-left:4px;">background_targeting.flow</span>
+        </div>
+        <div style="padding:20px 22px;font-size:14px;line-height:1.55;">
+          <div><span style="color:var(--accent);">1</span> <span style="color:#cfeed9;">list_windows</span> <span style="color:var(--dim2);">{ "title_filter": "Notepad" }</span></div>
+          <div style="color:var(--dim2);padding-left:16px;margin-bottom:12px;">→ { "ok": true, "count": 1, "windows": [ { "handle": 23924320 } ] }</div>
+          <div><span style="color:var(--accent);">2</span> <span style="color:#cfeed9;">list_child_windows</span> <span style="color:var(--dim2);">{ "window_title": "Notepad" }</span></div>
+          <div style="color:var(--dim2);padding-left:16px;margin-bottom:12px;">→ { "ok": true, "count": 1, "children": [ { "handle": 4523, "class": "Edit" } ] }</div>
+          <div><span style="color:var(--accent);">3</span> <span style="color:#cfeed9;">win_set_control_text</span> <span style="color:var(--dim2);">{ "hwnd": 4523, "text": "typed without focus" }</span></div>
+          <div style="color:var(--dim2);padding-left:16px;margin-bottom:12px;">→ { "ok": true, "target_hwnd": 4523, "text_len": 19 }</div>
+          <div><span style="color:var(--accent);">4</span> <span style="color:#cfeed9;">screenshot</span> <span style="color:var(--dim2);">{ "window_title": "Notepad" }</span></div>
+          <div style="color:var(--dim2);padding-left:16px;">→ { "ok": true, "path": "~/captures/notepad.png", "width": 1024, "height": 768 }</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HEADLESS DEEP-DIVE ================= -->
+  <section id="headless" style="position:relative;z-index:4;background:#080c09;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:88px 48px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;">
+      <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);">
+        <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-bottom:1px solid var(--edge);background:#0a110c;">
+          <span style="width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;"></span>
+          <span style="font-size:11.5px;color:var(--dim2);margin-left:4px;">headless_desktop.flow</span>
+        </div>
+        <div style="padding:20px 22px;font-size:14px;line-height:1.6;">
+          <div><span style="color:var(--accent);">1</span> <span style="color:#cfeed9;">create_headless_desktop</span> <span style="color:var(--dim2);">{ "name": "work" }</span></div>
+          <div><span style="color:var(--accent);">2</span> <span style="color:#cfeed9;">launch_on_headless_desktop</span> <span style="color:var(--dim2);">{ "command": "notepad.exe" }</span></div>
+          <div><span style="color:var(--accent);">3</span> <span style="color:#cfeed9;">list_headless_windows</span> <span style="color:var(--dim2);">{ "name": "work" }</span> <span style="color:var(--dim2);">→ 2495156</span></div>
+          <div><span style="color:var(--accent);">4</span> <span style="color:#cfeed9;">screenshot</span> <span style="color:var(--dim2);">{ "hwnd": 2495156 }</span> <span style="color:var(--dim2);">(off-screen)</span></div>
+          <div style="margin:14px 0;color:var(--dim2);font-size:12px;letter-spacing:1px;">── NEED A HUMAN LOGIN? ──</div>
+          <div><span style="color:var(--accent);">5</span> <span style="color:#cfeed9;">show_headless_desktop</span> <span style="color:var(--dim2);">{ "name": "work" }</span></div>
+          <div style="color:var(--dim2);padding-left:16px;margin-bottom:4px;">… user signs in …</div>
+          <div><span style="color:var(--accent);">6</span> <span style="color:#cfeed9;">hide_headless_desktop</span> <span style="color:var(--dim2);">{ "name": "work" }</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12.5px;letter-spacing:2.5px;color:var(--accent);font-weight:500;">◢ OFF-SCREEN, WITH A REAL GUI</div>
+        <h2 style="margin:14px 0 0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-0.8px;color:#e9fff0;">Headless — but with a real desktop.</h2>
+        <p style="margin:18px 0 0;font-size:16.5px;line-height:1.62;color:var(--dim);">Launch real apps onto an off-screen Win32 desktop so they never touch your visible screen. Automate and screenshot them the whole time via the background tools.</p>
+        <p style="margin:16px 0 0;font-size:16.5px;line-height:1.62;color:var(--dim);">When a step needs a human — a sign-in — flip the live screen to the off-screen desktop, let them log in, then flip back. On Linux the same idea runs on an Xvfb virtual display.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTOPILOT (TOO LAZY) ================= -->
+  <section id="autopilot" style="position:relative;z-index:4;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:88px 48px;">
+      <div style="background:radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--accent) 10%, #0b120d) 0%, #0a0f0b 60%);border:1px solid color-mix(in srgb, var(--accent) 34%, var(--edge));border-radius:18px;padding:48px 48px 44px;box-shadow:0 0 60px -20px color-mix(in srgb, var(--accent) 40%, transparent);">
+        <div style="font-size:12.5px;letter-spacing:2.5px;color:var(--accent);font-weight:500;">◢ SET IT ONCE, NEVER TOUCH IT</div>
+        <h2 style="margin:14px 0 0;font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-0.8px;color:#e9fff0;max-width:900px;">Too lazy to walk to your computer to approve MCP or restart Claude&nbsp;Code?</h2>
+        <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--dim);max-width:760px;">Wire it up as a boot service and turn off the permission prompts. It comes back on every login and every tool runs without asking — so you can drive the machine from anywhere, hands-off.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;">
+          <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+            <div style="font-size:13px;color:var(--accent);letter-spacing:1px;margin-bottom:14px;">01 · AUTO-START ON BOOT</div>
+            <div style="font-size:14px;line-height:1.55;color:var(--dim);margin-bottom:16px;">Register a logon scheduled task — admin + HTTP by default. It uses an interactive logon trigger, so the desktop tools keep access to your session.</div>
+            <div style="background:#0a110c;border:1px solid var(--edge);border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.85;">
+              <div><span style="color:var(--accent);">$</span> uv run lowlevel-computer-use-mcp install-startup</div>
+              <div style="color:var(--dim2);margin-top:8px;">// then point any client at the boot server</div>
+              <div><span style="color:var(--accent);">$</span> claude mcp add --transport http \</div>
+              <div style="padding-left:20px;color:#cfeed9;">lcu-boot http://127.0.0.1:8765/mcp</div>
+            </div>
+          </div>
+
+          <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+            <div style="font-size:13px;color:var(--accent);letter-spacing:1px;margin-bottom:14px;">02 · YOLO — AUTO-APPROVE</div>
+            <div style="font-size:14px;line-height:1.55;color:var(--dim);margin-bottom:16px;">No permission prompts. The GUI installer enables it by default; to do it by hand, allow this server's tools.</div>
+            <div style="background:#0a110c;border:1px solid var(--edge);border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.85;">
+              <div style="color:var(--dim2);">// ~/.claude/settings.json</div>
+              <div><span style="color:var(--dim2);">{</span> "permissions": <span style="color:var(--dim2);">{</span> "allow":</div>
+              <div style="padding-left:16px;color:#cfeed9;">[ "mcp__lowlevel-computer-use__*" ] <span style="color:var(--dim2);">} }</span></div>
+              <div style="color:var(--dim2);margin-top:8px;">// ~/.codex/config.toml</div>
+              <div>approval_policy <span style="color:var(--dim2);">=</span> <span style="color:#cfeed9;">"never"</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55;color:#f2b23a;background:color-mix(in srgb, #f2b23a 8%, transparent);border:1px solid color-mix(in srgb, #f2b23a 26%, transparent);border-radius:9px;padding:14px 16px;">
+          <span style="flex:none;">⚠</span>
+          <span>YOLO means every tool runs without asking — including destructive ones (<span style="color:#f2c869;">kill_process</span>, <span style="color:#f2c869;">run_command</span>, <span style="color:#f2c869;">run_command_as_admin</span>, <span style="color:#f2c869;">wsl_destroy</span>). Only enable it where that is acceptable.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHEAP VERSION ================= -->
+  <section id="cheap" style="position:relative;z-index:4;background:#080c09;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:88px 48px;display:grid;grid-template-columns:0.82fr 1.18fr;gap:56px;align-items:start;">
+      <div>
+        <div style="font-size:12.5px;letter-spacing:2.5px;color:var(--accent);font-weight:500;">◢ NO-MCP FALLBACK</div>
+        <h2 style="margin:14px 0 0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-0.8px;color:#e9fff0;">The Cheap Version.</h2>
+        <p style="margin:18px 0 0;font-size:16.5px;line-height:1.62;color:var(--dim);">When MCP connections keep failing, you don't need MCP at all. The Cheap Version runs the <span style="color:var(--accent);">exact same tool functions</span> in-process and prints the JSON result — no client, transport or server connection involved.</p>
+        <p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--dim2);">Every parameter from the tool reference is accepted as <span style="color:var(--dim);">--&lt;param&gt; &lt;value&gt;</span> or as one <span style="color:var(--dim);">--json</span> object. Output is the identical <span style="color:var(--accent);">{ "ok": true }</span> JSON the MCP tools return.</p>
+        <div style="margin-top:20px;font-size:13.5px;line-height:1.6;color:var(--dim);border-left:2px solid var(--edge);padding-left:14px;">Also available as a subcommand:<br><span style="color:#cfeed9;">uv run lowlevel-computer-use-mcp cheap get_screen_size</span></div>
+      </div>
+      <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);">
+        <div style="display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 16px;border-bottom:1px solid var(--edge);background:#0a110c;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;"></span>
+            <span style="font-size:11.5px;color:var(--dim2);margin-left:4px;">lowlevel-computer-use-cheap</span>
+          </div>
+          <span style="font-size:10.5px;color:var(--dim2);letter-spacing:1px;">NO SERVER</span>
+        </div>
+        <div style="padding:20px 22px;font-size:13.5px;line-height:1.5;">
+          <div style="color:var(--dim2);">// list every available tool</div>
+          <div style="margin-bottom:14px;"><span style="color:var(--accent);">$</span> uv run lowlevel-computer-use-cheap <span style="color:#cfeed9;">--list</span></div>
+          <div style="color:var(--dim2);">// take a screenshot of monitor 1</div>
+          <div style="margin-bottom:14px;"><span style="color:var(--accent);">$</span> …-cheap <span style="color:#cfeed9;">screenshot</span> <span style="color:var(--dim);">--monitor 1</span></div>
+          <div style="color:var(--dim2);">// double-click at a point</div>
+          <div style="margin-bottom:14px;"><span style="color:var(--accent);">$</span> …-cheap <span style="color:#cfeed9;">mouse_click</span> <span style="color:var(--dim);">--x 960 --y 540 --clicks 2</span></div>
+          <div style="color:var(--dim2);">// press a hotkey (values parsed as JSON)</div>
+          <div style="margin-bottom:14px;"><span style="color:var(--accent);">$</span> …-cheap <span style="color:#cfeed9;">press_keys</span> <span style="color:var(--dim);">--keys '["ctrl","s"]'</span></div>
+          <div style="color:var(--dim2);">// run a shell command</div>
+          <div style="margin-bottom:14px;"><span style="color:var(--accent);">$</span> …-cheap <span style="color:#cfeed9;">run_command</span> <span style="color:var(--dim);">--command "ipconfig /all"</span></div>
+          <div style="color:var(--dim2);">// pass a whole argument object as JSON</div>
+          <div><span style="color:var(--accent);">$</span> …-cheap <span style="color:#cfeed9;">screenshot</span> <span style="color:var(--dim);">--json '{"window_title":"Notepad"}'</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLATFORMS ================= -->
+  <section id="platforms" style="position:relative;z-index:4;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:88px 48px;">
+      <div style="font-size:12.5px;letter-spacing:2.5px;color:var(--accent);font-weight:500;">◢ ONE TOOLSET, EVERYWHERE</div>
+      <h2 style="margin:14px 0 0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-0.8px;color:#e9fff0;">Cross-platform by design.</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;">
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+          <div style="font-size:19px;font-weight:800;color:#dff5e6;">Windows</div>
+          <div style="font-size:11px;color:var(--accent);letter-spacing:1px;margin-top:4px;">PRIMARY</div>
+          <div style="font-size:13px;line-height:1.6;color:var(--dim);margin-top:14px;">Everything: Win32 background input, PrintWindow capture, headless desktops, UAC, AutoHotkey.</div>
+        </div>
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+          <div style="font-size:19px;font-weight:800;color:#dff5e6;">Linux</div>
+          <div style="font-size:11px;color:var(--accent);letter-spacing:1px;margin-top:4px;">NATIVE X11</div>
+          <div style="font-size:13px;line-height:1.6;color:var(--dim);margin-top:14px;">Mouse, keyboard, windows, background input and per-window capture via xdotool / wmctrl; Xvfb for headless.</div>
+        </div>
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+          <div style="font-size:19px;font-weight:800;color:#dff5e6;">WSL</div>
+          <div style="font-size:11px;color:var(--accent);letter-spacing:1px;margin-top:4px;">EPHEMERAL</div>
+          <div style="font-size:13px;line-height:1.6;color:var(--dim);margin-top:14px;">On a Windows host, spin up a throwaway Alpine distro in seconds, run Linux commands, tear it down.</div>
+        </div>
+        <div style="background:#0b120d;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+          <div style="font-size:19px;font-weight:800;color:#dff5e6;">macOS</div>
+          <div style="font-size:11px;color:var(--dim2);letter-spacing:1px;margin-top:4px;">MOST TOOLS</div>
+          <div style="font-size:13px;line-height:1.6;color:var(--dim);margin-top:14px;">The core mouse, keyboard, shell, screenshot and process tools run cross-platform.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
+  <section id="install" style="position:relative;z-index:4;background:#080c09;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:88px 48px;">
+      <div style="font-size:12.5px;letter-spacing:2.5px;color:var(--accent);font-weight:500;">◢ GET STARTED</div>
+      <h2 style="margin:14px 0 0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-0.8px;color:#e9fff0;">Up and running in a minute.</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;">
+
+        <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+          <div style="font-size:11px;color:var(--dim2);letter-spacing:1px;">STEP 01</div>
+          <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;margin-bottom:14px;">Clone &amp; auto-install</div>
+          <div style="background:#0a110c;border:1px solid var(--edge);border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.9;">
+            <div><span style="color:var(--accent);">$</span> git clone …/lowlevel-computer-use-mcp</div>
+            <div><span style="color:var(--accent);">$</span> cd lowlevel-computer-use-mcp</div>
+            <div><span style="color:var(--accent);">$</span> uv run …-mcp-installer</div>
+          </div>
+          <div style="font-size:12.5px;line-height:1.55;color:var(--dim);margin-top:14px;">Installs uv if missing, runs uv sync, and registers with Claude Code &amp; Codex automatically.</div>
+        </div>
+
+        <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+          <div style="font-size:11px;color:var(--dim2);letter-spacing:1px;">STEP 02 · OR MANUAL</div>
+          <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;margin-bottom:14px;">Start the stdio server</div>
+          <div style="background:#0a110c;border:1px solid var(--edge);border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.9;">
+            <div><span style="color:var(--accent);">$</span> uv run lowlevel-computer-use-mcp</div>
+            <div style="color:var(--dim2);margin-top:6px;">// or, with pip</div>
+            <div><span style="color:var(--accent);">$</span> pip install -e .</div>
+            <div><span style="color:var(--accent);">$</span> lowlevel-computer-use-mcp</div>
+          </div>
+          <div style="font-size:12.5px;line-height:1.55;color:var(--dim);margin-top:14px;">Captures land in ~/lowlevel-computer-use-captures.</div>
+        </div>
+
+        <div style="background:#060b07;border:1px solid var(--edge);border-radius:12px;padding:24px;">
+          <div style="font-size:11px;color:var(--dim2);letter-spacing:1px;">STEP 03 · REGISTER</div>
+          <div style="font-size:17px;font-weight:700;color:#dff5e6;margin-top:8px;margin-bottom:14px;">Point a client at it</div>
+          <div style="background:#0a110c;border:1px solid var(--edge);border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.85;">
+            <div style="color:var(--dim2);">// Claude Code</div>
+            <div><span style="color:var(--accent);">$</span> claude mcp add lowlevel-computer-use \</div>
+            <div style="padding-left:16px;color:#cfeed9;">--scope user -- uv run …</div>
+            <div style="color:var(--dim2);margin-top:8px;">// Codex — ~/.codex/config.toml</div>
+            <div style="color:#cfeed9;">[mcp_servers.lowlevel-computer-use]</div>
+          </div>
+          <div style="font-size:12.5px;line-height:1.55;color:var(--dim);margin-top:14px;">Then restart Claude Code / Codex so they spawn the server.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY ================= -->
+  <section id="safety" style="position:relative;z-index:4;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:80px 48px;">
+      <div style="border:1px solid color-mix(in srgb, #f2b23a 30%, transparent);background:color-mix(in srgb, #f2b23a 5%, #0a0f0b);border-radius:16px;padding:40px 44px;display:grid;grid-template-columns:0.7fr 1.3fr;gap:44px;align-items:center;">
+        <div>
+          <div style="font-size:12.5px;letter-spacing:2.5px;color:#f2b23a;font-weight:500;">⚠ READ THIS FIRST</div>
+          <h2 style="margin:14px 0 0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-0.6px;color:#f7e6c4;">Real actions.<br>No sandbox.</h2>
+        </div>
+        <div>
+          <p style="margin:0;font-size:16px;line-height:1.62;color:#d9c9a4;">This server performs real, unsandboxed actions on the host — clicking, typing, killing processes and running shell / elevated commands with your user's privileges. It has no authentication of its own; it trusts the MCP client that spawns it.</p>
+          <div style="margin-top:18px;font-size:13px;line-height:1.7;color:#b7a279;">Marked destructive:&nbsp; <span style="color:#f2c869;">run_command</span> · <span style="color:#f2c869;">run_command_as_admin</span> · <span style="color:#f2c869;">kill_process</span> · <span style="color:#f2c869;">run_ahk</span> · <span style="color:#f2c869;">window_action(close)</span>. Only register it where that is acceptable.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <section style="position:relative;z-index:4;background:#070b08;border-top:1px solid var(--edge);">
+    <div style="max-width:1320px;margin:0 auto;padding:56px 48px 44px;display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap;">
+      <div style="max-width:420px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:var(--glow);"></span>
+          <span style="font-size:15px;font-weight:600;color:#dff5e6;">lowlevel-computer-use-mcp</span>
+        </div>
+        <p style="margin:16px 0 0;font-size:13.5px;line-height:1.6;color:var(--dim2);">A low-level computer-use MCP server for Windows, Linux and WSL. Raw desktop control for Claude&nbsp;Code, Codex and Claude&nbsp;Desktop.</p>
+        <div style="margin-top:18px;font-size:12px;color:var(--dim2);letter-spacing:0.5px;">MIT LICENSE · stdio &amp; http · 53 tools</div>
+      </div>
+      <div style="display:flex;gap:64px;flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <div style="font-size:11px;color:var(--dim2);letter-spacing:1.5px;margin-bottom:3px;">EXPLORE</div>
+          <a href="#features" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Features</a>
+          <a href="#background" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Background targeting</a>
+          <a href="#headless" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Headless GUI</a>
+          <a href="#platforms" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Platforms</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <div style="font-size:11px;color:var(--dim2);letter-spacing:1.5px;margin-bottom:3px;">RUN IT</div>
+          <a href="#autopilot" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Autopilot</a>
+          <a href="#cheap" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Cheap Version</a>
+          <a href="#install" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Install</a>
+          <a href="#safety" style="font-size:13.5px;color:var(--dim);" style-hover="color:var(--accent);">Safety</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--edge);">
+      <div style="max-width:1320px;margin:0 auto;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:11.5px;color:var(--dim2);letter-spacing:0.5px;">
+        <span>© 2026 · MIT</span>
+        <span style="color:#f2b23a;">⚠ Performs real, unsandboxed actions on the host machine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRT overlays -->
+  <div style="position:absolute;inset:0;z-index:20;pointer-events:none;display:var(--scan-display,block);background:repeating-linear-gradient(0deg,rgba(255,255,255,0.02) 0 1px,transparent 1px 3px);"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:180px;z-index:20;pointer-events:none;display:var(--scan-display,block);background:linear-gradient(180deg,transparent,color-mix(in srgb, var(--accent) 6%, transparent),transparent);animation:scanmove 9s linear infinite;"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accentColor&quot;: {&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#35e070&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#35e070&quot;,&quot;#f5a623&quot;,&quot;#38e0d0&quot;,&quot;#e0559f&quot;],&quot;section&quot;:&quot;Theme&quot;},
+  &quot;scanlines&quot;: {&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Theme&quot;},
+  &quot;glow&quot;: {&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Theme&quot;}
+}">
+class Component extends DCLogic {
+  apply(el) {
+    if (!el) return;
+    el.style.setProperty('--accent', this.props.accentColor || '#35e070');
+    el.style.setProperty('--scan-display', (this.props.scanlines ?? true) ? 'block' : 'none');
+    el.style.setProperty('--glow', (this.props.glow ?? true) ? '0 0 24px color-mix(in srgb, var(--accent) 55%, transparent)' : 'none');
+  }
+  componentDidMount() { this.apply(this._root); }
+  componentDidUpdate() { this.apply(this._root); }
+  renderVals() {
+    return { setRoot: (el) => { this._root = el; this.apply(el); } };
+  }
+}
+</script>
+</body>
+</html>
